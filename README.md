@@ -18,6 +18,47 @@ service required.
 * **License:** MIT for everything in this repository (see [LICENSE](LICENSE)); third-party parts are
   listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Getting Started
+
+1. **Get the parts.** A Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 board, a USB-C data cable, and a
+   Home Assistant server on the same network. Optional: a 3D printer for the housing.
+2. **Find your chip revision.** Plug the board's **USB TO UART** port into your computer and run:
+   ```bash
+   pipx install esptool
+   esptool --chip esp32p4 -p /dev/ttyACM0 chip_id    # "revision v3.x" -> rev3, "v1.x" -> rev1
+   ```
+3. **Flash the prebuilt firmware.** Download `orvo-v1.5.10-rev3-flash.zip` (or `-rev1-`) from
+   [Releases](https://github.com/OIAdmin11/orvo/releases/tag/v1.5.10), then:
+   ```bash
+   unzip orvo-v1.5.10-rev3-flash.zip && cd orvo-v1.5.10-rev3
+   esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 --before default_reset --after hard_reset \
+     write_flash --flash_mode dio --flash_size 32MB --flash_freq 80m \
+     0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.10-rev3.bin
+   ```
+   For rev1, use the `-rev1` names. If it won't connect, hold **BOOT**, tap **RST**, release
+   **BOOT** and retry.
+4. **Join Wi-Fi on the screen.** The setup wizard starts on first boot. Pick your network, type
+   the password on the on-screen keyboard, and tap **Join**.
+5. **Add Orvo to Home Assistant.** Go to **Settings > Devices & services**, then **Configure** the
+   discovered **Wyoming Protocol** device. If it isn't listed, add **Wyoming Protocol** with the
+   host and port **10700** shown on Orvo's screen. Then choose the voice assistant Orvo should use.
+   For the "Hey Orvo" wake word, see [wakeword/](wakeword/). For voice pipeline setup, see
+   [firmware/README.md](firmware/README.md#5-home-assistant-setup). For the optional screen, music
+   and story packages, see [firmware/homeassistant/INSTALL.md](firmware/homeassistant/INSTALL.md).
+6. **Print the housing (optional).** Print `tv3_white_plate1.3mf` and `tv3_bronze_plate1.3mf`
+   (from the release or `cad/housings-v3/tv/`) in PLA with no supports, then assemble it with
+   [cad/housings-v3/tv/README.md](cad/housings-v3/tv/README.md).
+7. **Build from source (optional).** Install ESP-IDF v5.5.4, then for rev3:
+   ```bash
+   cd firmware
+   idf.py set-target esp32p4
+   idf.py build
+   idf.py -p /dev/ttyACM0 flash monitor
+   ```
+   For rev1 builds, see [Build and flash](#build-and-flash).
+
+The full on-device guide is in [firmware/docs/USER_GUIDE.md](firmware/docs/USER_GUIDE.md).
+
 ## Download
 
 Prebuilt firmware and the print plates are on the
