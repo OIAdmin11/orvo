@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" shape-rendering="geometricPrecision">
+  <rect x="0.00" y="0.00" width="800.00" height="480.00" fill="#8FCFB8" stroke="none" stroke-width="0"/>
+    <ellipse cx="282.00" cy="198.00" rx="52.00" ry="70.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <ellipse cx="518.00" cy="198.00" rx="52.00" ry="70.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <path d="M 290.00 360.00 L 296.44 361.82 L 302.96 363.52 L 309.56 365.10 L 316.24 366.56 L 322.98 367.91 L 329.78 369.14 L 336.64 370.25 L 343.56 371.25 L 350.51 372.13 L 357.51 372.89 L 364.54 373.54 L 371.60 374.06 L 378.68 374.47 L 385.78 374.77 L 392.89 374.94 L 400.00 375.00 L 407.11 374.94 L 414.22 374.77 L 421.32 374.47 L 428.40 374.06 L 435.46 373.54 L 442.49 372.89 L 449.49 372.13 L 456.44 371.25 L 463.36 370.25 L 470.22 369.14 L 477.02 367.91 L 483.76 366.56 L 490.44 365.10 L 497.04 363.52 L 503.56 361.82 L 510.00 360.00" fill="none" stroke="#1A221F" stroke-width="16.00" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

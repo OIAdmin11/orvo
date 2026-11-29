@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" shape-rendering="geometricPrecision">
+  <defs>
+    <radialGradient id="vig1" cx="50%" cy="48%" r="68%"><stop offset="40%" stop-color="black" stop-opacity="0"/><stop offset="100%" stop-color="black" stop-opacity="0.080"/></radialGradient>
+    <linearGradient id="shade3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="black" stop-opacity="0.28"/><stop offset="8%" stop-color="black" stop-opacity="0"/></linearGradient>
+    <linearGradient id="glass2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="white" stop-opacity="0.11"/><stop offset="22%" stop-color="white" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0.00" y="0.00" width="800.00" height="480.00" fill="#5FA894" stroke="none" stroke-width="0"/>
+    <g opacity="0.1530">
+    <ellipse cx="282.00" cy="268.00" rx="32.00" ry="12.00" fill="rgba(201,120,106,0.1530)" stroke="none" stroke-width="0"/>
+    <ellipse cx="518.00" cy="268.00" rx="32.00" ry="12.00" fill="rgba(201,120,106,0.1530)" stroke="none" stroke-width="0"/>
+    </g>
+    <ellipse cx="322.00" cy="204.00" rx="22.00" ry="28.00" fill="#1C2A28" stroke="none" stroke-width="0"/>
+    <ellipse cx="316.00" cy="197.00" rx="5.00" ry="5.00" fill="rgba(244,239,228,0.8500)" stroke="none" stroke-width="0"/>
+    <ellipse cx="478.00" cy="204.00" rx="22.00" ry="28.00" fill="#1C2A28" stroke="none" stroke-width="0"/>
+    <ellipse cx="472.00" cy="197.00" rx="5.00" ry="5.00" fill="rgba(244,239,228,0.8500)" stroke="none" stroke-width="0"/>
+    <path d="M 346.00 334.00 L 349.51 336.27 L 353.10 338.38 L 356.76 340.31 L 360.48 342.08 L 364.27 343.68 L 368.10 345.11 L 371.99 346.38 L 375.91 347.47 L 379.87 348.40 L 383.86 349.15 L 387.88 349.74 L 391.91 350.16 L 395.95 350.42 L 400.00 350.50 L 404.05 350.42 L 408.09 350.16 L 412.12 349.74 L 416.14 349.15 L 420.13 348.40 L 424.09 347.47 L 428.01 346.38 L 431.90 345.11 L 435.73 343.68 L 439.52 342.08 L 443.24 340.31 L 446.90 338.38 L 450.49 336.27 L 454.00 334.00" fill="none" stroke="#1C2A28" stroke-width="8.00" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="800" height="480" fill="url(#vig1)"/>
+    <rect x="0" y="0" width="800" height="480" fill="url(#shade3)"/>
+    <rect x="0" y="0" width="800" height="480" fill="url(#glass2)"/>
+</svg>

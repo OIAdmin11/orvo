@@ -1,0 +1,61 @@
+menu "Robot Face"
+
+    config FACE_DWELL_MIN_MS
+        int "Minimum time on one expression (ms)"
+        default 4000
+        range 500 600000
+        help
+            The random scheduler waits a random time between MIN and MAX before
+            switching to a different (never the same) expression.
+
+    config FACE_DWELL_MAX_MS
+        int "Maximum time on one expression (ms)"
+        default 15000
+        range 500 600000
+
+    config FACE_TARGET_FPS
+        int "Target frame rate"
+        default 30
+        range 10 60
+
+    config FACE_START_EXPRESSION
+        int "Expression shown at boot (0=happy 1=fierce 2=sleepy 3=talking 4=drinking 5=thinking, 6=random)"
+        default 0
+        range 0 6
+
+    config FACE_AUTO_START
+        bool "Start the random scheduler at boot"
+        default y
+        help
+            If disabled the face stays on the boot expression until you press q,
+            BOOT, a number key, or 'p' to resume random mode.
+
+    choice FACE_ROTATION
+        prompt "Landscape rotation"
+        default FACE_ROTATE_90
+        help
+            The 4-DSI-TOUCH-A is a 480x800 portrait panel. The face is drawn at
+            800x480 and rotated by the ESP32-P4 PPA. Pick 270 if the face is
+            upside down on your mount.
+        config FACE_ROTATE_90
+            bool "90 degrees"
+        config FACE_ROTATE_270
+            bool "270 degrees"
+    endchoice
+
+    config FACE_BOOT_GPIO
+        int "BOOT button GPIO (active low)"
+        default 35
+        help
+            ESP32-P4-Module-DEV-KIT: BOOT key (Key2) is GPIO35 per the Waveshare schematic.
+
+    config FACE_BACKLIGHT_PERCENT
+        int "Backlight brightness (%)"
+        default 100
+        range 0 100
+
+    config FACE_LOG_FPS
+        bool "Log frame rate / render time every 5 s"
+        default y
+
+endmenu

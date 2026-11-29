@@ -1,0 +1,46 @@
+# Orvo screen phrases. Matched locally before the conversation agent when the Assist pipeline has
+# "Prefer handling commands locally" turned on. Replies live in packages/orvo_screen.yaml (intent_script).
+language: "en"
+intents:
+  OrvoShowCalendar:
+    data:
+      - sentences:
+          - "(show|open|pull up|bring up|put up) [me] [my|the] (calendar|schedule|agenda) [on [the|your] screen]"
+          - "(show|put) my (day|week) on [the|your] screen"
+          - "calendar [mode] please"
+  OrvoPinCalendar:
+    data:
+      - sentences:
+          - "keep [my|the] (calendar|schedule|agenda) (up|on [the|your] screen)"
+          - "pin [my|the] calendar"
+  OrvoShowPhotos:
+    data:
+      - sentences:
+          - "(start|play|show|begin) [a|the|my] (slideshow|slide show)"
+          - "(show|play) [me] [my|the|some] (photos|pictures)"
+          - "(be|act as|turn into) a (photo|picture) frame"
+  OrvoShowFace:
+    data:
+      - sentences:
+          - "(show|go back to|back to) your face"
+          - "(stop|end|close|exit) the (slideshow|slide show|photos|pictures)"
+          - "(close|hide) [my|the] (calendar|schedule|agenda)"
+  OrvoNextPhoto:
+    data:
+      - sentences:
+          - "next (photo|picture|slide)"
+          - "skip [this] (photo|picture)"
+  OrvoPrevPhoto:
+    data:
+      - sentences:
+          - "(previous|last) (photo|picture|slide)"
+          - "go back a (photo|picture)"
+  OrvoPausePhotos:
+    data:
+      - sentences:
+          - "pause the (slideshow|slide show|photos|pictures)"
+          - "hold (this|that) (photo|picture)"
+  OrvoResumePhotos:
+    data:
+      - sentences:
+          - "(resume|continue|unpause|restart) the (slideshow|slide show|photos|pictures)"

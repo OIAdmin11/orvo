@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" shape-rendering="geometricPrecision">
+  <rect x="0.00" y="0.00" width="800.00" height="480.00" fill="#8FCFB8" stroke="none" stroke-width="0"/>
+    <rect x="192.00" y="192.00" width="180.00" height="40.00" rx="20.00" ry="20.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <rect x="428.00" y="192.00" width="180.00" height="40.00" rx="20.00" ry="20.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <path d="M 295.00 360.00 L 301.15 362.00 L 307.37 363.87 L 313.67 365.61 L 320.04 367.22 L 326.48 368.70 L 332.98 370.05 L 339.52 371.28 L 346.12 372.38 L 352.76 373.34 L 359.44 374.18 L 366.15 374.89 L 372.89 375.47 L 379.65 375.92 L 386.42 376.24 L 393.21 376.44 L 400.00 376.50 L 406.79 376.44 L 413.58 376.24 L 420.35 375.92 L 427.11 375.47 L 433.85 374.89 L 440.56 374.18 L 447.24 373.34 L 453.88 372.38 L 460.48 371.28 L 467.02 370.05 L 473.52 368.70 L 479.96 367.22 L 486.33 365.61 L 492.63 363.87 L 498.85 362.00 L 505.00 360.00" fill="none" stroke="#1A221F" stroke-width="16.00" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

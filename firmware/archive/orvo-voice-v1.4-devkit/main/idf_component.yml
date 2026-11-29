@@ -1,0 +1,19 @@
+## Orvo firmware dependencies (ESP-IDF v5.5.x)
+dependencies:
+  idf: ">=5.5.0"
+  # Display / I2C bus / esp_codec_dev (ES8311) via Waveshare's BSP
+  waveshare/esp32_p4_platform: "2.0.1"
+  # Wi-Fi through the onboard ESP32-C6 (same version lanes as Waveshare's 10_wifistation
+  # example for IDF 5.x; the C6 must run the matching ESP-Hosted slave firmware)
+  espressif/esp_wifi_remote:
+    version: "0.14.*"
+    rules:
+      - if: "$CONFIG{ORVO_NET_WIFI} == True"
+  espressif/esp_hosted:
+    version: "1.4.*"
+    rules:
+      - if: "$CONFIG{ORVO_NET_WIFI} == True"
+  # mDNS advertisement of _wyoming._tcp for Home Assistant discovery
+  espressif/mdns: "^1.8"
+  # QR code shown on the screen during first-run Wi-Fi setup (join "Orvo-Setup")
+  espressif/qrcode: "^0.2"

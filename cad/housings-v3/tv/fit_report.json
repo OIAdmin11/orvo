@@ -1,0 +1,951 @@
+{
+ "concept": "tv3",
+ "overall_mm": {
+  "total_W": 136.8,
+  "total_H": 92.0,
+  "total_D": 27.9
+ },
+ "parts": [
+  {
+   "name": "tv3_front_shell",
+   "color": "white",
+   "qty": 1,
+   "orient": "front_down",
+   "supports": "none",
+   "print_bbox": [
+    131.8,
+    76.2,
+    8.8
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 18.6
+  },
+  {
+   "name": "tv3_back_shell",
+   "color": "white",
+   "qty": 1,
+   "orient": "back_down",
+   "supports": "none (slots/holes bridge; button guides have 45-deg undersides)",
+   "print_bbox": [
+    131.8,
+    76.2,
+    19.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 36.4
+  },
+  {
+   "name": "tv3_bezel",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "front_down",
+   "supports": "none (flange up)",
+   "print_bbox": [
+    103.4,
+    66.0,
+    2.8
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 2.3
+  },
+  {
+   "name": "tv3_dial",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "outer_face_down",
+   "supports": "none (peg up)",
+   "print_bbox": [
+    13.9,
+    14.0,
+    9.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 0.7
+  },
+  {
+   "name": "tv3_foot_L",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "bottom_down",
+   "supports": "none",
+   "print_bbox": [
+    18.0,
+    18.0,
+    18.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 2.4
+  },
+  {
+   "name": "tv3_foot_R",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "bottom_down",
+   "supports": "none",
+   "print_bbox": [
+    18.0,
+    18.0,
+    18.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 2.4
+  },
+  {
+   "name": "tv3_power_pin",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "head_down",
+   "supports": "none",
+   "print_bbox": [
+    4.5,
+    4.5,
+    9.5
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 0.0
+  }
+ ],
+ "plates": {
+  "white": [
+   "tv_white_plate1.3mf"
+  ],
+  "bronze": [
+   "tv_bronze_plate1.3mf"
+  ]
+ },
+ "shell_vs_hardware": [
+  {
+   "part": "tv3_front_shell",
+   "component": "glass",
+   "min_clearance_mm": 0.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "lcd_module",
+   "min_clearance_mm": 1.95,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "pcb",
+   "min_clearance_mm": 3.658,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "standoffs",
+   "min_clearance_mm": 5.898,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "usb_c_uart",
+   "min_clearance_mm": 3.113,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "keepout_plug_uart",
+   "min_clearance_mm": 0.459,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "usb_c_otg",
+   "min_clearance_mm": 3.113,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "keepout_plug_otg",
+   "min_clearance_mm": 0.459,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "spk_header",
+   "min_clearance_mm": 5.175,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "header40",
+   "min_clearance_mm": 5.103,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "mic_MIC1",
+   "min_clearance_mm": 4.889,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "mic_MIC2",
+   "min_clearance_mm": 5.04,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "buttons",
+   "min_clearance_mm": 4.18,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "speaker",
+   "min_clearance_mm": 22.081,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "keepout_speaker_max",
+   "min_clearance_mm": 19.431,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "keepout_spk_plug",
+   "min_clearance_mm": 9.838,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_front_shell",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 14.546,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "glass",
+   "min_clearance_mm": 4.45,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "lcd_module",
+   "min_clearance_mm": 1.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "pcb",
+   "min_clearance_mm": 1.38,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "standoffs",
+   "min_clearance_mm": 0.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "usb_c_uart",
+   "min_clearance_mm": 8.873,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "keepout_plug_uart",
+   "min_clearance_mm": 0.459,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "usb_c_otg",
+   "min_clearance_mm": 8.873,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "keepout_plug_otg",
+   "min_clearance_mm": 0.459,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "spk_header",
+   "min_clearance_mm": 5.975,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "header40",
+   "min_clearance_mm": 6.802,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "mic_MIC1",
+   "min_clearance_mm": 0.4,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "mic_MIC2",
+   "min_clearance_mm": 0.4,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "buttons",
+   "min_clearance_mm": 1.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "speaker",
+   "min_clearance_mm": 0.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "keepout_speaker_max",
+   "min_clearance_mm": 0.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "keepout_spk_plug",
+   "min_clearance_mm": 6.55,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_back_shell",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 2.865,
+   "overlap_mm3": 0
+  }
+ ],
+ "accents_vs_hardware": [
+  {
+   "part": "tv3_bezel",
+   "component": "glass",
+   "min_clearance_mm": 1.1,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "lcd_module",
+   "min_clearance_mm": 2.75,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "pcb",
+   "min_clearance_mm": 6.65,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "standoffs",
+   "min_clearance_mm": 6.75,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "usb_c_uart",
+   "min_clearance_mm": 7.34,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "keepout_plug_uart",
+   "min_clearance_mm": 7.827,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "usb_c_otg",
+   "min_clearance_mm": 7.34,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "keepout_plug_otg",
+   "min_clearance_mm": 7.827,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "spk_header",
+   "min_clearance_mm": 8.25,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "header40",
+   "min_clearance_mm": 8.35,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "mic_MIC1",
+   "min_clearance_mm": 8.25,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "mic_MIC2",
+   "min_clearance_mm": 8.25,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "buttons",
+   "min_clearance_mm": 7.84,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "speaker",
+   "min_clearance_mm": 22.712,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "keepout_speaker_max",
+   "min_clearance_mm": 20.068,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "keepout_spk_plug",
+   "min_clearance_mm": 9.956,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_bezel",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 14.12,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "glass",
+   "min_clearance_mm": 10.266,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "lcd_module",
+   "min_clearance_mm": 13.516,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "pcb",
+   "min_clearance_mm": 13.604,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "standoffs",
+   "min_clearance_mm": 17.817,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "usb_c_uart",
+   "min_clearance_mm": 110.558,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "keepout_plug_uart",
+   "min_clearance_mm": 117.827,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "usb_c_otg",
+   "min_clearance_mm": 109.326,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "keepout_plug_otg",
+   "min_clearance_mm": 116.85,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "spk_header",
+   "min_clearance_mm": 97.424,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "header40",
+   "min_clearance_mm": 31.857,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "mic_MIC1",
+   "min_clearance_mm": 109.858,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "mic_MIC2",
+   "min_clearance_mm": 103.464,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "buttons",
+   "min_clearance_mm": 50.215,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "speaker",
+   "min_clearance_mm": 52.95,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "keepout_speaker_max",
+   "min_clearance_mm": 50.902,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "keepout_spk_plug",
+   "min_clearance_mm": 95.697,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_dial",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 82.635,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "glass",
+   "min_clearance_mm": 6.718,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "lcd_module",
+   "min_clearance_mm": 4.344,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "pcb",
+   "min_clearance_mm": 4.716,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "standoffs",
+   "min_clearance_mm": 7.515,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "usb_c_uart",
+   "min_clearance_mm": 101.024,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "keepout_plug_uart",
+   "min_clearance_mm": 107.456,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "usb_c_otg",
+   "min_clearance_mm": 95.184,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "keepout_plug_otg",
+   "min_clearance_mm": 102.18,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "spk_header",
+   "min_clearance_mm": 95.825,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "header40",
+   "min_clearance_mm": 16.392,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "mic_MIC1",
+   "min_clearance_mm": 106.725,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "mic_MIC2",
+   "min_clearance_mm": 84.659,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "buttons",
+   "min_clearance_mm": 63.519,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "speaker",
+   "min_clearance_mm": 42.715,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "keepout_speaker_max",
+   "min_clearance_mm": 39.778,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "keepout_spk_plug",
+   "min_clearance_mm": 92.824,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_L",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 74.189,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "glass",
+   "min_clearance_mm": 6.718,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "lcd_module",
+   "min_clearance_mm": 4.277,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "pcb",
+   "min_clearance_mm": 4.653,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "standoffs",
+   "min_clearance_mm": 6.353,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "usb_c_uart",
+   "min_clearance_mm": 37.91,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "keepout_plug_uart",
+   "min_clearance_mm": 36.862,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "usb_c_otg",
+   "min_clearance_mm": 20.71,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "keepout_plug_otg",
+   "min_clearance_mm": 19.803,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "spk_header",
+   "min_clearance_mm": 59.989,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "header40",
+   "min_clearance_mm": 25.661,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "mic_MIC1",
+   "min_clearance_mm": 60.106,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "mic_MIC2",
+   "min_clearance_mm": 7.392,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "buttons",
+   "min_clearance_mm": 81.906,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "speaker",
+   "min_clearance_mm": 33.386,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "keepout_speaker_max",
+   "min_clearance_mm": 30.351,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "keepout_spk_plug",
+   "min_clearance_mm": 55.508,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv3_foot_R",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 36.596,
+   "overlap_mm3": 0
+  }
+ ],
+ "accents_overlapping_shells": [],
+ "shell_vs_shell": [
+  {
+   "a": "tv3_front_shell",
+   "b": "tv3_back_shell",
+   "overlap_mm3": 0
+  }
+ ],
+ "hardware_self_overlaps": [
+  [
+   "lcd_module",
+   "pcb",
+   9838.08
+  ],
+  [
+   "lcd_module",
+   "standoffs",
+   178.66
+  ],
+  [
+   "lcd_module",
+   "usb_c_uart",
+   86.01
+  ],
+  [
+   "lcd_module",
+   "usb_c_otg",
+   86.01
+  ],
+  [
+   "lcd_module",
+   "spk_header",
+   10.51
+  ],
+  [
+   "lcd_module",
+   "header40",
+   94.8
+  ],
+  [
+   "lcd_module",
+   "mic_MIC1",
+   3.52
+  ],
+  [
+   "lcd_module",
+   "mic_MIC2",
+   3.52
+  ],
+  [
+   "lcd_module",
+   "buttons",
+   38.16
+  ],
+  [
+   "pcb",
+   "standoffs",
+   142.55
+  ],
+  [
+   "pcb",
+   "usb_c_uart",
+   53.0
+  ],
+  [
+   "pcb",
+   "usb_c_otg",
+   53.0
+  ],
+  [
+   "pcb",
+   "buttons",
+   19.8
+  ],
+  [
+   "speaker",
+   "keepout_speaker_max",
+   4500.0
+  ],
+  [
+   "keepout_speaker_max",
+   "keepout_spk_lead",
+   16.8
+  ]
+ ],
+ "notes": {
+  "board_posts": [
+   {
+    "x": -43.75,
+    "z": 25.0,
+    "tip_y": 11.15,
+    "head_seat_y": 21.65,
+    "screw": "M2.5x14",
+    "thread_engagement": 3.5,
+    "screw_tip_y": 7.65
+   },
+   {
+    "x": -43.75,
+    "z": -25.0,
+    "tip_y": 11.15,
+    "head_seat_y": 21.65,
+    "screw": "M2.5x14",
+    "thread_engagement": 3.5,
+    "screw_tip_y": 7.65
+   },
+   {
+    "x": 48.25,
+    "z": 25.0,
+    "tip_y": 11.15,
+    "head_seat_y": 21.65,
+    "screw": "M2.5x14",
+    "thread_engagement": 3.5,
+    "screw_tip_y": 7.65
+   },
+   {
+    "x": 48.25,
+    "z": -25.0,
+    "tip_y": 11.15,
+    "head_seat_y": 21.65,
+    "screw": "M2.5x14",
+    "thread_engagement": 3.5,
+    "screw_tip_y": 7.65
+   }
+  ],
+  "shell_screws": [
+   {
+    "x": -60.0,
+    "z": -25.0,
+    "screw": "M2.5x20",
+    "head_seat_y": 20.65,
+    "tip_y": 0.65,
+    "pilot_engagement": 4.25
+   },
+   {
+    "x": -60.0,
+    "z": 25.0,
+    "screw": "M2.5x20",
+    "head_seat_y": 20.65,
+    "tip_y": 0.65,
+    "pilot_engagement": 4.25
+   },
+   {
+    "x": 60.0,
+    "z": -25.0,
+    "screw": "M2.5x20",
+    "head_seat_y": 20.65,
+    "tip_y": 0.65,
+    "pilot_engagement": 4.25
+   },
+   {
+    "x": 60.0,
+    "z": 25.0,
+    "screw": "M2.5x20",
+    "head_seat_y": 20.65,
+    "tip_y": 0.65,
+    "pilot_engagement": 4.25
+   }
+  ],
+  "mic_tubes": [
+   {
+    "mic": "MIC1",
+    "x": 42.295,
+    "z": 27.51,
+    "tube_tip_y": 8.530000000000001,
+    "bore": 1.8
+   },
+   {
+    "mic": "MIC2",
+    "x": 42.295,
+    "z": -27.34,
+    "tube_tip_y": 8.530000000000001,
+    "bore": 1.8
+   }
+  ],
+  "buttons": [
+   {
+    "button": "RESET",
+    "x": -9.31,
+    "y": 8.04,
+    "hole": 1.8,
+    "guide_tip_z": 31.4,
+    "actuator_z": 30.4
+   },
+   {
+    "button": "BOOT",
+    "x": -17.66,
+    "y": 8.04,
+    "hole": 1.8,
+    "guide_tip_z": 31.4,
+    "actuator_z": 30.4
+   },
+   {
+    "button": "POWER",
+    "x": -26.01,
+    "y": 8.04,
+    "hole": 2.2,
+    "guide_tip_z": 31.4,
+    "actuator_z": 30.4
+   }
+  ],
+  "usb_slot": {
+   "y0": 4.32,
+   "y1": 12.32,
+   "z0": -15.1,
+   "z1": 15.1,
+   "r": 0.6
+  },
+  "speaker_centre": [
+   6.0,
+   0.0
+  ],
+  "speaker_pocket_inner": 34.4,
+  "feet_x": 50.0,
+  "dial": {
+   "side": "left",
+   "y": 13.0,
+   "z": -14.0
+  }
+ }
+}

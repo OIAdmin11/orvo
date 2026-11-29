@@ -1,0 +1,18 @@
+## Orvo firmware dependencies (ESP-IDF v5.5.x)
+dependencies:
+  idf: ">=5.5.0"
+  # Board BSP for the all-in-one ESP32-P4-WIFI6-Touch-LCD-4.3:
+  # ST7701 2-lane DSI panel, GT911 touch, I2C bus, ES8311 + ES7210 via esp_codec_dev
+  waveshare/esp32_p4_wifi6_touch_lcd_4_3: "==1.0.1"
+  # Wi-Fi through the onboard ESP32-C6 (same version lanes as Waveshare's 10_wifistation
+  # example for IDF 5.x; the C6 must run the matching ESP-Hosted slave firmware)
+  espressif/esp_wifi_remote:
+    version: "0.14.*"
+    rules:
+      - if: "$CONFIG{ORVO_NET_WIFI} == True"
+  espressif/esp_hosted:
+    version: "1.4.*"
+    rules:
+      - if: "$CONFIG{ORVO_NET_WIFI} == True"
+  # mDNS advertisement of _wyoming._tcp for Home Assistant discovery
+  espressif/mdns: "^1.8"

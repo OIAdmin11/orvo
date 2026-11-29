@@ -1,0 +1,5 @@
+build/
+build-rev1/
+managed_components/
+sdkconfig
+dependencies.lock.bak

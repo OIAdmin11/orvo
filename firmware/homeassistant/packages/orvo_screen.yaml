@@ -1,0 +1,228 @@
+# Orvo screen modes (firmware v1.3.0+): face / photos / calendar (+ music = Now Playing, v1.4.0+).
+# Install: see ../INSTALL.md (replace ORVO_IP with Orvo's address, e.g. 192.0.2.50 or orvo.local).
+#
+# What this package adds
+#   sensor.orvo_screen            what Orvo shows now (face / photos / calendar) + details
+#   select.orvo_screen            "Orvo screen": pick Orvo / Photos / Calendar from a dashboard
+#   rest_command.orvo_screen      low-level: mode / action / pin / for / src
+#   rest_command.orvo_calendar    pushes calendar events to Orvo (Orvo can't reach this server itself)
+#   script.orvo_push_calendar     reads every calendar.* entity for the next 8 days and pushes them
+#   script.orvo_show_calendar ... small scripts with descriptions, exposed to Assist so the
+#                                 conversation agent can drive the screen ("put my week on the screen")
+#   automation: calendar push every 15 min, at start-up and when Orvo comes online
+#   intent_script: replies for custom_sentences/en/orvo_screen.yaml (spoken as Orvo)
+
+rest_command:
+  orvo_screen:
+    url: >-
+      http://ORVO_IP/screen?mode={{ mode | default('') }}&action={{ action | default('') }}&pin={{ pin | default('') }}&for={{ for_s | default('') }}&src={{ src | default('remote') }}
+    method: post
+    timeout: 8
+  orvo_calendar:
+    url: "http://ORVO_IP/calendar"
+    method: post
+    content_type: "application/json"
+    payload: "{{ payload }}"
+    timeout: 20
+  orvo_screen_config:
+    url: "http://ORVO_IP/screen/config"
+    method: post
+    content_type: "application/json"
+    payload: "{{ payload }}"
+    timeout: 10
+
+sensor:
+  - platform: rest
+    name: Orvo screen
+    unique_id: orvo_screen_mode
+    resource: "http://ORVO_IP/screen"
+    scan_interval: 10
+    timeout: 6
+    value_template: "{{ value_json.mode }}"
+    json_attributes:
+      - target
+      - pinned
+      - paused
+      - talking
+      - override
+      - schedule
+      - photos
+      - calendar
+      - touch
+      - music
+
+template:
+  - select:
+      - name: Orvo screen
+        unique_id: orvo_screen_select
+        icon: mdi:monitor-shimmer
+        options: "{{ ['Orvo', 'Photos', 'Calendar', 'Music'] }}"
+        state: >-
+          {{ {'face': 'Orvo', 'photos': 'Photos', 'calendar': 'Calendar', 'music': 'Music'}.get(states('sensor.orvo_screen'), 'Orvo') }}
+        availability: "{{ states('sensor.orvo_screen') not in ['unknown', 'unavailable'] }}"
+        select_option:
+          - action: rest_command.orvo_screen
+            data:
+              mode: "{{ {'Orvo': 'face', 'Photos': 'photos', 'Calendar': 'calendar', 'Music': 'music'}[option] }}"
+              src: remote
+          - delay: "00:00:01"
+          - action: homeassistant.update_entity
+            target:
+              entity_id: sensor.orvo_screen
+
+script:
+  orvo_push_calendar:
+    alias: "Orvo: send calendar to the screen"
+    description: "Sends the events of every calendar for the next 8 days to Orvo's screen."
+    mode: queued
+    max: 3
+    sequence:
+      - variables:
+          cal_ids: "{{ states.calendar | map(attribute='entity_id') | list }}"
+      - condition: template
+        value_template: "{{ cal_ids | count > 0 }}"
+      - action: calendar.get_events
+        target:
+          entity_id: "{{ cal_ids }}"
+        data:
+          start_date_time: "{{ today_at('00:00') }}"
+          end_date_time: "{{ today_at('00:00') + timedelta(days=8) }}"
+        response_variable: got
+      - variables:
+          payload: >-
+            {% set ns = namespace(cals=[], evs=[]) %}
+            {% for cid in cal_ids %}
+              {% set ns.cals = ns.cals + [{'id': cid, 'name': state_attr(cid, 'friendly_name') or cid}] %}
+              {% for e in (got[cid].events if cid in got else []) %}
+                {% set ns.evs = ns.evs + [{'cal': cid, 'summary': (e.summary or 'Busy')[:70],
+                  'start': e.start, 'end': e.end, 'location': (e.location or '')[:50]}] %}
+              {% endfor %}
+            {% endfor %}
+            {{ {'now': now().timestamp() | int, 'calendars': ns.cals,
+                'events': (ns.evs | sort(attribute='start'))[:48]} | to_json }}
+      - action: rest_command.orvo_calendar
+        data:
+          payload: "{{ payload }}"
+
+  orvo_show_calendar:
+    alias: "Orvo: show the calendar"
+    description: >-
+      Shows the user's calendar (today and the next days) on Orvo's screen. Use when the user asks
+      to see their calendar, schedule or agenda on the screen. Set keep_up to true when they want it
+      to stay up; otherwise it goes back to Orvo's face after a minute.
+    fields:
+      keep_up:
+        description: "Keep the calendar on the screen until asked to go back"
+        example: false
+        selector:
+          boolean:
+    sequence:
+      - action: script.orvo_push_calendar
+      - action: rest_command.orvo_screen
+        data:
+          mode: calendar
+          pin: "{{ 1 if keep_up | default(false) else '' }}"
+          src: voice
+
+  orvo_show_photos:
+    alias: "Orvo: start the photo slideshow"
+    description: "Starts the photo slideshow on Orvo's screen (the user's own photos)."
+    sequence:
+      - action: rest_command.orvo_screen
+        data: { mode: photos, src: voice }
+
+  orvo_show_face:
+    alias: "Orvo: show Orvo's face"
+    description: "Closes the photos or calendar and shows Orvo's face again."
+    sequence:
+      - action: rest_command.orvo_screen
+        data: { mode: face, src: voice }
+
+  orvo_photo_control:
+    alias: "Orvo: control the photo slideshow"
+    description: "Next photo, previous photo, pause or resume the slideshow on Orvo's screen."
+    fields:
+      command:
+        description: "next, prev, pause or resume"
+        required: true
+        example: next
+        selector:
+          select:
+            options: [next, prev, pause, resume]
+    sequence:
+      - action: rest_command.orvo_screen
+        data:
+          action: "{{ command }}"
+          src: voice
+
+  orvo_screen_normal:
+    alias: "Orvo: screen back to normal"
+    description: "Drops any manual screen choice so Orvo follows its schedule and idle slideshow again."
+    sequence:
+      - action: rest_command.orvo_screen
+        data: { mode: normal, src: remote }
+
+automation:
+  - id: orvo_calendar_push
+    alias: "Orvo: keep the screen calendar fresh"
+    mode: queued
+    max: 2
+    triggers:
+      - trigger: time_pattern
+        minutes: "/15"
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: sensor.orvo_screen
+        from: unavailable
+    actions:
+      - delay: "00:00:05"
+      - action: script.orvo_push_calendar
+
+intent_script:
+  OrvoShowCalendar:
+    speech:
+      text: "{{ ['Here’s your day!', 'Pulling it up!', 'Here you go!'] | random }}"
+    action:
+      - action: script.orvo_push_calendar
+      - action: rest_command.orvo_screen
+        data: { mode: calendar, src: voice }
+  OrvoPinCalendar:
+    speech:
+      text: "Okay, I’ll keep it up."
+    action:
+      - action: script.orvo_push_calendar
+      - action: rest_command.orvo_screen
+        data: { mode: calendar, pin: 1, src: voice }
+  OrvoShowPhotos:
+    speech:
+      text: "{{ ['Slideshow time!', 'Ooh, photos!', 'Here they come!'] | random }}"
+    action:
+      - action: rest_command.orvo_screen
+        data: { mode: photos, src: voice }
+  OrvoShowFace:
+    speech:
+      text: "{{ ['Hi again!', 'Back to me!', 'There I am!'] | random }}"
+    action:
+      - action: rest_command.orvo_screen
+        data: { mode: face, src: voice }
+  OrvoNextPhoto:
+    speech: { text: "Next one!" }
+    action:
+      - action: rest_command.orvo_screen
+        data: { action: next, src: voice }
+  OrvoPrevPhoto:
+    speech: { text: "Going back." }
+    action:
+      - action: rest_command.orvo_screen
+        data: { action: prev, src: voice }
+  OrvoPausePhotos:
+    speech: { text: "Holding this one." }
+    action:
+      - action: rest_command.orvo_screen
+        data: { action: pause, src: voice }
+  OrvoResumePhotos:
+    speech: { text: "And we’re rolling!" }
+    action:
+      - action: rest_command.orvo_screen
+        data: { action: resume, src: voice }

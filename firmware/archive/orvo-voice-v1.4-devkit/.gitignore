@@ -1,0 +1,10 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+.venv/
+tools/.pc/
+tools/sim/orvo_sim
+tools/preview/face_preview
+__pycache__/
+tools/sim/test_intent_map

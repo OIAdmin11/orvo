@@ -1,0 +1,5 @@
+## Orvo music player: the official ESP32 client library for Music Assistant's Sendspin protocol
+dependencies:
+  idf: ">=5.5.2"
+  sendspin/sendspin-cpp: "^0.9.5"
+  espressif/mdns: "^1.8"

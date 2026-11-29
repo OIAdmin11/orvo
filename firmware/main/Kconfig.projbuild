@@ -1,0 +1,230 @@
+menu "Robot Face"
+
+    config FACE_DWELL_MIN_MS
+        int "Minimum time on one expression (ms)"
+        default 4000
+        range 500 600000
+        help
+            The random scheduler waits a random time between MIN and MAX before
+            switching to a different (never the same) expression.
+
+    config FACE_DWELL_MAX_MS
+        int "Maximum time on one expression (ms)"
+        default 15000
+        range 500 600000
+
+    config FACE_TARGET_FPS
+        int "Target frame rate"
+        default 30
+        range 10 60
+
+    config FACE_START_EXPRESSION
+        int "Expression shown at boot (0=happy 1=fierce 2=sleepy 3=talking 4=drinking 5=thinking, 6=random)"
+        default 0
+        range 0 6
+
+    config FACE_AUTO_START
+        bool "Start the random scheduler at boot"
+        default y
+        help
+            If disabled the face stays on the boot expression until you press q,
+            BOOT, a number key, or 'p' to resume random mode.
+
+    choice FACE_ROTATION
+        prompt "Landscape rotation"
+        default FACE_ROTATE_90
+        help
+            The 4-DSI-TOUCH-A is a 480x800 portrait panel. The face is drawn at
+            800x480 and rotated by the ESP32-P4 PPA. Pick 270 if the face is
+            upside down on your mount.
+        config FACE_ROTATE_90
+            bool "90 degrees"
+        config FACE_ROTATE_270
+            bool "270 degrees"
+    endchoice
+
+    config FACE_BOOT_GPIO
+        int "BOOT button GPIO (active low)"
+        default 35
+        help
+            ESP32-P4-Module-DEV-KIT: BOOT key (Key2) is GPIO35 per the Waveshare schematic.
+
+    config FACE_BACKLIGHT_PERCENT
+        int "Backlight brightness (%)"
+        default 100
+        range 0 100
+
+    config FACE_LOG_FPS
+        bool "Log frame rate / render time every 5 s"
+        default y
+
+    config ORVO_DIAG_PERIOD_S
+        int "Log free RAM / PSRAM and the tasks with the least stack left every N seconds (0 = off)"
+        default 0
+        range 0 3600
+        help
+            Debug builds: set to e.g. 60. The same numbers are always available with :diag on the
+            console and under "diag" in /status.
+
+endmenu
+
+menu "Orvo voice (Home Assistant)"
+
+    choice ORVO_NET
+        prompt "Network"
+        default ORVO_NET_WIFI
+        config ORVO_NET_WIFI
+            bool "Wi-Fi (onboard ESP32-C6 via ESP-Hosted)"
+        config ORVO_NET_ETHERNET
+            bool "Ethernet (external RMII PHY only -- NOT on the ESP32-P4-WIFI6-Touch-LCD-4.3)"
+            help
+                The all-in-one 4.3" board has no Ethernet PHY. This option is only kept for
+                an external RMII PHY wired to the 40-pin header; leave Wi-Fi selected.
+    endchoice
+
+    config ORVO_WIFI_SSID
+        string "Wi-Fi SSID"
+        depends on ORVO_NET_WIFI
+        default ""
+        help
+            Leave empty and provision at runtime instead: pick the network on Orvo's
+            touch screen (Settings > Wi-Fi), or type  :wifi <ssid> <password>  on the
+            serial console (stored in NVS, never in the repo).
+            menuconfig values live in sdkconfig, which is git-ignored.
+
+    config ORVO_WIFI_PASSWORD
+        string "Wi-Fi password"
+        depends on ORVO_NET_WIFI
+        default ""
+
+    config ORVO_ETH_MDC_GPIO
+        int "Ethernet MDC GPIO"
+        depends on ORVO_NET_ETHERNET
+        default 31
+    config ORVO_ETH_MDIO_GPIO
+        int "Ethernet MDIO GPIO"
+        depends on ORVO_NET_ETHERNET
+        default 52
+    config ORVO_ETH_PHY_RST_GPIO
+        int "Ethernet PHY reset GPIO"
+        depends on ORVO_NET_ETHERNET
+        default 51
+    config ORVO_ETH_PHY_ADDR
+        int "Ethernet PHY address"
+        depends on ORVO_NET_ETHERNET
+        default 1
+
+    config ORVO_HOSTNAME
+        string "mDNS hostname (<name>.local)"
+        default "orvo"
+
+    config ORVO_SAT_NAME
+        string "Satellite name shown in Home Assistant"
+        default "Orvo"
+
+    config ORVO_SAT_AREA
+        string "Home Assistant area (optional)"
+        default ""
+
+    config ORVO_SAT_PORT
+        int "Wyoming TCP port"
+        default 10700
+
+    config ORVO_HA_PORT
+        int "Home Assistant web port (stories webhook)"
+        default 8123
+        help
+            Orvo asks Home Assistant for a story with a local-only webhook on the address
+            Home Assistant connects to the satellite from, at this port.
+
+    config ORVO_RAMBLE_WEBHOOK
+        string "Stories webhook id"
+        default "orvo_ramble"
+        help
+            Must match webhook_id in homeassistant/packages/orvo_ramble.yaml.
+
+    choice ORVO_WAKE
+        prompt "Wake word Orvo asks for"
+        default ORVO_WAKE_HEY_ORVO
+        help
+            Wake word detection runs in Home Assistant (openWakeWord add-on). The word that
+            is actually used is the one selected in the Assist pipeline ("Streaming wake
+            word"). This option is only sent as a hint (run-pipeline wake_word_names) and
+            printed at boot, so you know which model to pick in HA. Use a stock placeholder
+            until hey_orvo.tflite is installed in /share/openwakeword.
+        config ORVO_WAKE_HEY_ORVO
+            bool "hey_orvo (custom model, see tools/wakeword)"
+        config ORVO_WAKE_OKAY_NABU
+            bool "okay_nabu (stock placeholder)"
+        config ORVO_WAKE_HEY_JARVIS
+            bool "hey_jarvis (stock placeholder)"
+    endchoice
+
+    config ORVO_WAKE_SOUND
+        bool "Short blip when the wake word is heard"
+        default y
+
+    config ORVO_SOURCE_URL
+        string "Where the source code lives (shown in Settings > About)"
+        default "https://github.com/OIAdmin11/orvo"
+        help
+            The public Orvo repository. Change it if you build from a fork.
+
+    config ORVO_VOLUME
+        int "Speaker volume (%)"
+        default 70
+        range 0 100
+
+    config ORVO_MIC_GAIN_DB
+        int "Microphone gain (dB, ES7210 PGA 0..37)"
+        default 33
+        range 0 37
+
+    config ORVO_MIC_DIGITAL_GAIN_DB
+        int "Microphone digital make-up gain (dB, after the PGA; soft-limited)"
+        default 6
+        range 0 18
+
+    choice ORVO_MIC_CHANNEL
+        prompt "Microphone channel (ES7210)"
+        default ORVO_MIC_CHANNEL_MIX
+        help
+            The board has two onboard mics on ES7210 MIC1 (left slot) and MIC2 (right slot).
+        config ORVO_MIC_CHANNEL_MIX
+            bool "Average MIC1 + MIC2"
+        config ORVO_MIC_CHANNEL_LEFT
+            bool "MIC1 only"
+        config ORVO_MIC_CHANNEL_RIGHT
+            bool "MIC2 only"
+    endchoice
+
+    config ORVO_SPK_BUFFER_S
+        int "Reply audio buffer (seconds, PSRAM)"
+        default 30
+        range 5 120
+
+endmenu
+
+menu "Orvo screen (photos, calendar, touch)"
+    config ORVO_PHOTOS_SDCARD
+        bool "Keep photos on the microSD card when one is inserted"
+        default y
+        help
+            Mounts the TF/microSD slot (SDMMC slot 0) and stores photos in /sdcard/orvo/photos.
+            The SDMMC host is shared with the Wi-Fi co-processor link (slot 1), so the mount
+            never de-initialises the host. Without a card, the "photos" flash partition is used.
+
+    config ORVO_TOUCH
+        bool "Touch screen (GT911 on the 4-DSI-TOUCH-A)"
+        default y
+endmenu
+
+menu "Orvo music player"
+    config ORVO_MUSIC
+        bool "Play music and audiobooks from the home music server (Sendspin player)"
+        default y
+        help
+            Orvo advertises itself (mDNS _sendspin._tcp, port 8928) as a player that Music Assistant
+            can stream to. Orvo's own voice always takes the speaker first; music pauses or mutes while
+            Orvo listens and talks.
+endmenu

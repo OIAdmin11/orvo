@@ -1,0 +1,82 @@
+blueprint:
+  name: "Orvo: screen routine"
+  description: >-
+    Show Orvo's face, your photos or your calendar on Orvo's screen at a set time on chosen days,
+    and (optionally) go back to normal at an end time. Orvo also has its own on-device schedule
+    (Orvo's web page, Screen schedule); use this blueprint when you want the routine to live here,
+    or to tie the screen to other things (alarms, presence, a calendar event...).
+  domain: automation
+  input:
+    mode:
+      name: Show
+      default: calendar
+      selector:
+        select:
+          options:
+            - { label: "Orvo (face)", value: face }
+            - { label: Photos, value: photos }
+            - { label: Calendar, value: calendar }
+            - { label: "Now Playing (only while music plays)", value: music }
+    start:
+      name: From
+      default: "07:00:00"
+      selector: { time: null }
+    end:
+      name: Until (back to normal)
+      description: Leave equal to "From" to only switch once.
+      default: "08:30:00"
+      selector: { time: null }
+    days:
+      name: Days
+      default: [mon, tue, wed, thu, fri]
+      selector:
+        select:
+          multiple: true
+          options:
+            - { label: Monday, value: mon }
+            - { label: Tuesday, value: tue }
+            - { label: Wednesday, value: wed }
+            - { label: Thursday, value: thu }
+            - { label: Friday, value: fri }
+            - { label: Saturday, value: sat }
+            - { label: Sunday, value: sun }
+    keep_up:
+      name: Keep it up (don't time out)
+      default: true
+      selector: { boolean: null }
+mode: restart
+variables:
+  mode: !input mode
+  keep_up: !input keep_up
+  t_start: !input start
+  t_end: !input end
+triggers:
+  - trigger: time
+    at: !input start
+    id: start
+  - trigger: time
+    at: !input end
+    id: end
+conditions:
+  - condition: time
+    weekday: !input days
+  - condition: template
+    value_template: "{{ t_start != t_end or trigger.id == 'start' }}"
+actions:
+  - choose:
+      - conditions: "{{ trigger.id == 'start' }}"
+        sequence:
+          - if: "{{ mode == 'calendar' }}"
+            then:
+              - action: script.orvo_push_calendar
+          - action: rest_command.orvo_screen
+            data:
+              mode: "{{ mode }}"
+              pin: "{{ 1 if keep_up else '' }}"
+              src: schedule
+      - conditions: "{{ trigger.id == 'end' }}"
+        sequence:
+          - action: rest_command.orvo_screen
+            data:
+              mode: normal
+              src: schedule

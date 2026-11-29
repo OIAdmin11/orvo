@@ -1,0 +1,55 @@
+# Orvo's quiet mode (firmware v1.5.5+): no voice, chimes, timer beeps, music or stories from his speaker.
+# The wake word still listens and replies still show on his face, just silently.
+# Install: see ../INSTALL.md (replace ORVO_IP with Orvo's address, e.g. 192.0.2.50 or orvo.local).
+#
+# Orvo also understands these phrases on his own (Settings > Voice > on-device commands), and his face
+# screen has a speaker button: one tap = quiet, another tap = talking again.
+#
+# What this package adds
+#   rest_command.orvo_quiet       sets quiet mode (data: on: true / false), e.g. from a bedtime automation
+#   automation: the phrases "be quiet" / "unmute" (so they work with on-device commands turned off too)
+
+rest_command:
+  orvo_quiet:
+    url: "http://ORVO_IP/screen/config"
+    method: post
+    content_type: "application/json"
+    payload: '{"quiet": {{ "true" if on | bool else "false" }}}'
+    timeout: 8
+
+automation:
+  - id: orvo_quiet_on
+    alias: "Orvo: be quiet"
+    mode: single
+    triggers:
+      - trigger: conversation
+        command:
+          - "be quiet"
+          - "[turn on] quiet mode [on]"
+          - "go quiet"
+          - "stay quiet"
+          - "hush"
+          - "shush"
+          - "mute yourself"
+    actions:
+      - action: rest_command.orvo_quiet
+        data: {on: true}
+        continue_on_error: true
+      - set_conversation_response: "Okay, I'll be quiet. Tap my speaker button when you want me back."
+
+  - id: orvo_quiet_off
+    alias: "Orvo: talk again"
+    mode: single
+    triggers:
+      - trigger: conversation
+        command:
+          - "unmute [yourself]"
+          - "turn off quiet mode"
+          - "quiet mode off"
+          - "stop being quiet"
+          - "you can (talk|speak) again"
+    actions:
+      - action: rest_command.orvo_quiet
+        data: {on: false}
+        continue_on_error: true
+      - set_conversation_response: "I'm back! Did you miss me?"

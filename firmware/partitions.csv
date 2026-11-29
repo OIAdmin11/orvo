@@ -1,0 +1,7 @@
+# Name,   Type, SubType, Offset,  Size
+# ESP32-P4-WIFI6-Touch-LCD-4.3: 32 MB flash (dev kit was 16 MB). App slot unchanged; the extra
+# 16 MB goes to the internal photo store (used when no microSD card is inserted).
+nvs,      data, nvs,     0x9000,  0x6000
+phy_init, data, phy,     0xf000,  0x1000
+factory,  app,  factory, 0x10000, 6M
+photos,   data, fat,     0x610000, 0x19F0000

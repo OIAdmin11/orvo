@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" shape-rendering="geometricPrecision">
+  <defs>
+    <radialGradient id="vig1" cx="50%" cy="48%" r="68%"><stop offset="40%" stop-color="black" stop-opacity="0"/><stop offset="100%" stop-color="black" stop-opacity="0.260"/></radialGradient>
+    <linearGradient id="shade3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="black" stop-opacity="0.28"/><stop offset="8%" stop-color="black" stop-opacity="0"/></linearGradient>
+    <linearGradient id="glass2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="white" stop-opacity="0.11"/><stop offset="22%" stop-color="white" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0.00" y="0.00" width="800.00" height="480.00" fill="#0E2428" stroke="none" stroke-width="0"/>
+    <rect x="202.00" y="201.00" width="96.00" height="14.00" rx="7.00" ry="7.00" fill="#F4EFE4" stroke="none" stroke-width="0"/>
+    <rect x="502.00" y="201.00" width="96.00" height="14.00" rx="7.00" ry="7.00" fill="#F4EFE4" stroke="none" stroke-width="0"/>
+    <path d="M 336.00 352.00 L 342.67 353.88 L 349.26 355.56 L 355.77 357.05 L 362.21 358.34 L 368.60 359.43 L 374.94 360.32 L 381.24 361.01 L 387.51 361.50 L 393.76 361.80 L 400.00 361.90 L 406.24 361.80 L 412.49 361.50 L 418.76 361.01 L 425.06 360.32 L 431.40 359.42 L 437.79 358.34 L 444.23 357.05 L 450.74 355.56 L 457.33 353.88 L 464.00 352.00" fill="none" stroke="#F4EFE4" stroke-width="10.00" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="800" height="480" fill="url(#vig1)"/>
+    <rect x="0" y="0" width="800" height="480" fill="url(#shade3)"/>
+    <rect x="0" y="0" width="800" height="480" fill="url(#glass2)"/>
+</svg>

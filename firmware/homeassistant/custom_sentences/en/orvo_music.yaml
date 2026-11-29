@@ -1,0 +1,108 @@
+# Orvo music / audiobook phrases (Music Assistant). Replies: packages/orvo_music.yaml.
+# Pause / resume / skip / +-30 s / volume go to the Orvo music player (input_text.orvo_music_player).
+language: "en"
+intents:
+  OrvoPlayPlaylist:
+    data:
+      - sentences:
+          - "play [my] [the] playlist {playlist}"
+          - "play [my] {playlist} playlist"
+      - sentences:
+          - "shuffle [my] [the] playlist {playlist}"
+          - "shuffle [my] {playlist} playlist"
+        slots: { shuffle: true }
+  OrvoPlayArtist:
+    data:
+      - sentences:
+          - "play [some] [music|songs] by {artist}"
+          - "play [the] (artist|band) {artist}"
+      - sentences:
+          - "shuffle [some] [music|songs] by {artist}"
+        slots: { shuffle: true }
+  OrvoPlayAlbum:
+    data:
+      - sentences:
+          - "play [the] album {album} by {artist}"
+          - "play [the] album {album}"
+  OrvoPlayTrack:
+    data:
+      - sentences:
+          - "play [the] (song|track) {track} by {artist}"
+          - "play [the] (song|track) {track}"
+  OrvoPlayRadio:
+    data:
+      - sentences:
+          - "play (music|songs|something) like {artist}"
+  OrvoPlayAudiobook:
+    data:
+      - sentences:
+          - "(play|read [me]|start|continue|resume) [the] (audiobook|book) {book}"
+          - "(play|read [me]) {book} audiobook"
+  OrvoResumeAudiobook:
+    data:
+      - sentences:
+          - "(continue|resume) [my|the] [audio]book"
+          - "keep reading [my|the] [audio]book"
+          - "where was I in my [audio]book"
+  OrvoMusicPause:
+    data:
+      - sentences:
+          - "pause [the|my] (music|song|book|audiobook|podcast)"
+          - "(pause|hold on|stop) [the] (music|playback|book|audiobook)"
+          - "pause [it]"
+  OrvoMusicResume:
+    data:
+      - sentences:
+          - "(resume|unpause|continue) [the|my] (music|song|book|audiobook|playback)"
+          - "(resume|unpause|keep playing|play again)"
+  OrvoMusicNext:
+    data:
+      - sentences:
+          - "(next|skip [this|the]) (song|track)"
+          - "skip [it|this]"
+          - "next chapter"
+          - "play the next (song|track|chapter)"
+  OrvoMusicPrevious:
+    data:
+      - sentences:
+          - "(previous|last) (song|track|chapter)"
+          - "go back a (song|track|chapter)"
+          - "play [that|the] (song|track) again"
+  OrvoMusicSeek:
+    data:
+      - sentences:
+          - "(skip|jump|go) (forward|ahead) [by] {seconds} seconds"
+          - "fast forward [by] {seconds} seconds"
+        slots: { direction: forward }
+      - sentences:
+          - "(skip|jump|go) (forward|ahead)"
+        slots: { direction: forward, seconds: 30 }
+      - sentences:
+          - "(skip|jump|go|rewind) back [by] {seconds} seconds"
+          - "rewind [by] {seconds} seconds"
+        slots: { direction: back }
+      - sentences:
+          - "(skip|jump|go) back [a bit]"
+          - "rewind [a bit]"
+        slots: { direction: back, seconds: 30 }
+  OrvoMusicVolume:
+    data:
+      - sentences:
+          - "[set] [the] (music|volume) [volume] to {volume} [percent]"
+          - "volume {volume} [percent]"
+  OrvoMusicLouder:
+    data:
+      - sentences:
+          - "(turn [it|the music|the volume] up|louder|volume up)"
+        slots: { direction: up }
+      - sentences:
+          - "(turn [it|the music|the volume] down|quieter|softer|volume down)"
+        slots: { direction: down }
+lists:
+  seconds: { range: { from: 5, to: 600 } }
+  volume: { range: { from: 0, to: 100 } }
+  playlist: { wildcard: true }
+  artist: { wildcard: true }
+  album: { wildcard: true }
+  track: { wildcard: true }
+  book: { wildcard: true }

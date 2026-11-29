@@ -1,0 +1,13 @@
+## IDF Component Manager Manifest File
+##
+## Waveshare's own 12_I2SCodec example also depends on
+## espressif/esp_codec_dev (>= 1.5) for the ESP32-P4 target.
+## This project uses that codec helper directly (not the full
+## waveshare/esp32_p4_platform BSP) so it stays small and avoids
+## a known BSP bug that left the speaker silent.
+##
+## Requires ESP-IDF v5.5 or later. Waveshare recommends v5.5.4:
+## https://docs.waveshare.com/ESP32-P4-Module-DEV-KIT/ESP-IDF
+dependencies:
+  idf: ">=5.5.0"
+  espressif/esp_codec_dev: "^1.5"

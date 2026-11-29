@@ -1,0 +1,67 @@
+# Example automations (paste into automations.yaml or Settings > Automations > ... > Edit in YAML).
+# They need packages/orvo_screen.yaml.
+
+# 1. Calendar on the screen 10 minutes before any event on your main calendar, for 10 minutes.
+- id: orvo_calendar_before_event
+  alias: "Orvo: show the calendar before a meeting"
+  triggers:
+    - trigger: calendar
+      event: start
+      offset: "-0:10:0"
+      entity_id: calendar.personal          # <- change to your calendar
+  actions:
+    - action: script.orvo_push_calendar
+    - action: rest_command.orvo_screen
+      data: { mode: calendar, for_s: 600, src: schedule }
+
+# 2. Evening photo frame when someone is home: 18:00 - 21:30.
+- id: orvo_evening_photos
+  alias: "Orvo: evening photo frame"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  conditions:
+    - condition: numeric_state               # only when someone is home (zone.home counts people)
+      entity_id: zone.home
+      above: 0
+  actions:
+    - action: rest_command.orvo_screen
+      data: { mode: photos, src: schedule }
+- id: orvo_evening_photos_off
+  alias: "Orvo: evening photo frame off"
+  triggers:
+    - trigger: time
+      at: "21:30:00"
+  actions:
+    - action: rest_command.orvo_screen
+      data: { mode: normal, src: schedule }
+
+# 3. Dim Orvo's screen at night and bring it back in the morning.
+- id: orvo_night_dim
+  alias: "Orvo: dim at night"
+  triggers:
+    - trigger: time
+      at: "22:30:00"
+      id: night
+    - trigger: time
+      at: "06:30:00"
+      id: day
+  actions:
+    - action: rest_command.orvo_screen_config
+      data:
+        payload: "{{ {'brightness': 15 if trigger.id == 'night' else 80} | to_json }}"
+
+# 4. Replace Orvo's on-device schedule from here (weekday mornings = calendar, nights = face).
+- id: orvo_set_schedule
+  alias: "Orvo: set the on-device schedule"
+  triggers:
+    - trigger: homeassistant
+      event: start
+  actions:
+    - action: rest_command.orvo_screen_config
+      data:
+        payload: >-
+          {{ {'schedule_on': true, 'rules': [
+               {'on': true, 'days': 62, 'start': '07:00', 'end': '08:30', 'mode': 'calendar'},
+               {'on': true, 'days': 127, 'start': '19:00', 'end': '21:30', 'mode': 'photos'}
+             ]} | to_json }}

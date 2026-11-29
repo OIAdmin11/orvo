@@ -1,0 +1,29 @@
+{
+ "held_out_speakers": "LibriTTS-R ids 800..903 (synthetic, augmented)",
+ "held_out_clips": 800,
+ "recall": {
+  "0.30": 0.9125,
+  "0.50": 0.90625,
+  "0.70": 0.90125,
+  "0.80": 0.90125,
+  "0.90": 0.89875
+ },
+ "false_accepts_per_hour": {
+  "0.30": 1.121854134032484,
+  "0.50": 0.93487844502707,
+  "0.70": 0.93487844502707,
+  "0.80": 0.93487844502707,
+  "0.90": 0.7479027560216559
+ },
+ "validation_hours": 5.348288888888889,
+ "train": {
+  "pos": 12000,
+  "adv": 24000,
+  "partial": 3000,
+  "acav_windows": 1030833,
+  "hard_negatives": 227,
+  "steps": 40000,
+  "max_neg_weight": 40.0
+ },
+ "eval_note": "false accepts measured on the 2nd half of validation_set_features.npy, never used for training/mining"
+}

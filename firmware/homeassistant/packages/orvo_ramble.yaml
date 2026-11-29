@@ -1,0 +1,102 @@
+# Orvo's goofy "old buddy" stories (firmware v1.5.8+: built-in stories, no AI, no tokens).
+# Install: see ../INSTALL.md (replace ORVO_IP with Orvo's address, e.g. 192.0.2.50 or orvo.local).
+# Needs packages/orvo_screen.yaml too (rest_command.orvo_screen).
+#
+# How it works
+#   Orvo decides WHEN: Settings > Voice > Stories on his screen (Off / Rarely / Sometimes / Often, quiet at
+#   night), only while nobody is using him. He picks one of his 40 built-in stories (none repeats until he
+#   has told them all) and sends its words to the local-only webhook "orvo_ramble" (no token on Orvo).
+#   This package just says them on Orvo with assist_satellite.announce, using your pipeline's text-to-speech
+#   (Piper runs locally: free). Nothing here calls an AI or uses tokens.
+#
+# What this package adds
+#   automations: the webhook, and the phrases "tell me a story", "stop rambling", "start rambling"
+#   rest_command.orvo_ramble_config   sets Orvo's Stories setting (off / rarely / sometimes / often)
+#
+# Using a different satellite entity? Change assist_satellite.orvo below.
+
+rest_command:
+  orvo_ramble_config:
+    url: "http://ORVO_IP/screen/config"
+    method: post
+    content_type: "application/json"
+    payload: '{"ramble": "{{ freq }}"}'
+    timeout: 8
+
+automation:
+  - id: orvo_ramble_webhook
+    alias: "Orvo: tell a story on his own"
+    description: "Orvo asks for a story (Settings > Voice > Stories on his screen decides how often)."
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: webhook
+        webhook_id: orvo_ramble
+        allowed_methods: [POST]
+        local_only: true
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.json is defined and (trigger.json.story | default('') | string | length) > 20 }}"
+    actions:
+      - action: assist_satellite.announce
+        target:
+          entity_id: assist_satellite.orvo
+        data:
+          message: "{{ trigger.json.story }}"
+          preannounce: false
+
+  - id: orvo_tell_story
+    alias: "Orvo: tell me a story"
+    mode: single
+    triggers:
+      - trigger: conversation
+        command:
+          # loose on purpose: anything that falls through goes to the AI agent (tokens)
+          - "[please] tell [me|us] a [funny|silly|short|good|little|new] story [please]"
+          - "tell [me|us] another [funny|silly] story"
+          - "[can|could|will|would] you tell [me|us] a story [please]"
+          - "[i want|i'd like] a story [please]"
+          - "story time"
+          - "ramble [for me|a bit|a little]"
+    actions:
+      # Orvo picks the story himself and tells it as soon as this short answer is done
+      - action: rest_command.orvo_screen
+        data: {action: story, src: voice}
+        continue_on_error: true
+      - set_conversation_response: "Ooh, story time! Hee hee."
+
+  - id: orvo_ramble_off
+    alias: "Orvo: stop rambling"
+    mode: single
+    triggers:
+      - trigger: conversation
+        command:
+          - "stop rambling"
+          - "quit rambling"
+          - "no more stories"
+          - "stop telling [me] stories"
+          - "enough stories"
+    actions:
+      - action: rest_command.orvo_ramble_config
+        data: {freq: "off"}
+        continue_on_error: true
+      - set_conversation_response: "Okay, okay. My lips are zipped. Zzzip! Hee hee."
+
+  - id: orvo_ramble_on
+    alias: "Orvo: start rambling"
+    mode: single
+    triggers:
+      - trigger: conversation
+        command:
+          - "start rambling [again]"
+          - "you can ramble [again]"
+          - "ramble more [often]"
+          - "tell [me] more stories"
+          - "tell [me] stories again"
+    variables:
+      freq: "{{ 'often' if 'more' in (trigger.sentence | lower) else 'sometimes' }}"
+    actions:
+      - action: rest_command.orvo_ramble_config
+        data: {freq: "{{ freq }}"}
+        continue_on_error: true
+      - set_conversation_response: "Woo hoo! Your silly old buddy is back! Boing!"

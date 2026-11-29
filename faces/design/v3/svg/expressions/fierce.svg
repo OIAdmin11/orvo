@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" shape-rendering="geometricPrecision">
+  <rect x="0.00" y="0.00" width="800.00" height="480.00" fill="#8FCFB8" stroke="none" stroke-width="0"/>
+    <ellipse cx="282.00" cy="198.00" rx="52.00" ry="70.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <path d="M 216.00 136.00 L 348.00 172.00 L 348.00 68.00 L 216.00 68.00 Z" fill="#8FCFB8" stroke="none" stroke-width="0.00" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="518.00" cy="198.00" rx="52.00" ry="70.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <path d="M 584.00 136.00 L 452.00 172.00 L 452.00 68.00 L 584.00 68.00 Z" fill="#8FCFB8" stroke="none" stroke-width="0.00" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 305.00 366.00 L 311.18 364.14 L 317.49 362.42 L 323.93 360.83 L 330.48 359.39 L 337.14 358.08 L 343.89 356.91 L 350.72 355.88 L 357.62 354.98 L 364.59 354.22 L 371.61 353.60 L 378.67 353.12 L 385.76 352.78 L 392.88 352.57 L 400.00 352.50 L 407.12 352.57 L 414.24 352.78 L 421.33 353.12 L 428.39 353.60 L 435.41 354.22 L 442.38 354.98 L 449.28 355.88 L 456.11 356.91 L 462.86 358.08 L 469.52 359.39 L 476.07 360.83 L 482.51 362.42 L 488.82 364.14 L 495.00 366.00" fill="none" stroke="#1A221F" stroke-width="17.00" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

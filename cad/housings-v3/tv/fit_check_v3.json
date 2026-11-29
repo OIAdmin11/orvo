@@ -1,0 +1,562 @@
+{
+ "board_solids": 1220,
+ "printed_parts_vs_board": {
+  "tv3_front_shell": {
+   "n_board_solids_within_2p5mm": 2,
+   "overlap_mm3_total": 0.0,
+   "closest": [
+    {
+     "solid": 0,
+     "min_mm": 0.2,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -57.2,
+      57.2,
+      0.0,
+      5.35,
+      -33.4,
+      33.4
+     ],
+     "note": ""
+    },
+    {
+     "solid": 1,
+     "min_mm": 1.95,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -48.985,
+      54.385,
+      1.65,
+      7.53,
+      -30.23,
+      30.23
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "tv3_back_shell": {
+   "n_board_solids_within_2p5mm": 55,
+   "overlap_mm3_total": 0.0,
+   "closest": [
+    {
+     "solid": 1216,
+     "min_mm": 0.0,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -46.504,
+      -41.004,
+      5.65,
+      11.15,
+      -27.75,
+      -22.25
+     ],
+     "note": ""
+    },
+    {
+     "solid": 1217,
+     "min_mm": 0.0,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -46.508,
+      -41.008,
+      5.65,
+      11.15,
+      22.25,
+      27.75
+     ],
+     "note": ""
+    },
+    {
+     "solid": 1218,
+     "min_mm": 0.0,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      45.496,
+      50.996,
+      5.65,
+      11.15,
+      -27.742,
+      -22.242
+     ],
+     "note": ""
+    },
+    {
+     "solid": 1219,
+     "min_mm": 0.0,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      45.492,
+      50.992,
+      5.65,
+      11.15,
+      22.258,
+      27.758
+     ],
+     "note": ""
+    },
+    {
+     "solid": 604,
+     "min_mm": 0.4,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      40.971,
+      43.621,
+      7.15,
+      8.13,
+      -29.092,
+      -25.592
+     ],
+     "note": ""
+    },
+    {
+     "solid": 605,
+     "min_mm": 0.4,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      40.966,
+      43.617,
+      7.15,
+      8.13,
+      25.758,
+      29.258
+     ],
+     "note": ""
+    },
+    {
+     "solid": 581,
+     "min_mm": 0.996,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -11.634,
+      -6.984,
+      6.739,
+      9.039,
+      26.103,
+      30.404
+     ],
+     "note": ""
+    },
+    {
+     "solid": 582,
+     "min_mm": 0.997,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -19.984,
+      -15.334,
+      6.739,
+      9.039,
+      26.103,
+      30.403
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "tv3_bezel": {
+   "n_board_solids_within_2p5mm": 1,
+   "overlap_mm3_total": 0.0,
+   "closest": [
+    {
+     "solid": 0,
+     "min_mm": 1.1,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -57.2,
+      57.2,
+      0.0,
+      5.35,
+      -33.4,
+      33.4
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "tv3_dial": {
+   "n_board_solids_within_2p5mm": 0,
+   "overlap_mm3_total": 0,
+   "closest": []
+  },
+  "tv3_foot_L": {
+   "n_board_solids_within_2p5mm": 0,
+   "overlap_mm3_total": 0,
+   "closest": []
+  },
+  "tv3_foot_R": {
+   "n_board_solids_within_2p5mm": 0,
+   "overlap_mm3_total": 0,
+   "closest": []
+  },
+  "tv3_power_pin": {
+   "n_board_solids_within_2p5mm": 2,
+   "overlap_mm3_total": 0.0,
+   "closest": [
+    {
+     "solid": 583,
+     "min_mm": 0.048,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -28.334,
+      -23.684,
+      6.739,
+      9.039,
+      26.102,
+      30.402
+     ],
+     "note": ""
+    },
+    {
+     "solid": 4,
+     "min_mm": 1.218,
+     "overlap_mm3": 0.0,
+     "bbox": [
+      -49.012,
+      53.5,
+      5.55,
+      7.15,
+      -30.0,
+      30.009
+     ],
+     "note": ""
+    }
+   ]
+  }
+ },
+ "total_overlap_mm3": 0.0,
+ "keepouts": {
+  "speaker_nominal_30x30x5": {
+   "vs_board": {
+    "min_mm": ">3.0",
+    "nearest_solid": null,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 22.081,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 0.0,
+    "overlap_mm3": 0
+   }
+  },
+  "speaker_max_34x34x6.8": {
+   "vs_board": {
+    "min_mm": ">3.0",
+    "nearest_solid": null,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 19.431,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 0.0,
+    "overlap_mm3": 0
+   }
+  },
+  "speaker_alt_2030_30x20x6.8": {
+   "vs_board": {
+    "min_mm": ">3.0",
+    "nearest_solid": null,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 25.484,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 0.0,
+    "overlap_mm3": 0
+   }
+  },
+  "plug_uart_12x7x20": {
+   "vs_board": {
+    "min_mm": 0.002,
+    "nearest_solid": 556,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 0.459,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 0.459,
+    "overlap_mm3": 0.0
+   }
+  },
+  "plug_otg_12x7x20": {
+   "vs_board": {
+    "min_mm": 0.001,
+    "nearest_solid": 578,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 0.459,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 0.459,
+    "overlap_mm3": 0.0
+   }
+  },
+  "spk_plug": {
+   "vs_board": {
+    "min_mm": 0.002,
+    "nearest_solid": 11,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 9.838,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 6.55,
+    "overlap_mm3": 0.0
+   }
+  },
+  "spk_lead": {
+   "vs_board": {
+    "min_mm": 1.17,
+    "nearest_solid": 612,
+    "overlap_mm3": 0.0
+   },
+   "tv3_front_shell": {
+    "min_mm": 14.546,
+    "overlap_mm3": 0.0
+   },
+   "tv3_back_shell": {
+    "min_mm": 2.865,
+    "overlap_mm3": 0.0
+   }
+  }
+ },
+ "alignment": {
+  "board_posts": [
+   {
+    "post_axis_xz": [
+     -43.75,
+     25.0
+    ],
+    "standoff_centre_xz": [
+     -43.758,
+     25.0
+    ],
+    "offset_mm": 0.008,
+    "standoff_back_y": 11.15,
+    "post_tip_y": 11.15
+   },
+   {
+    "post_axis_xz": [
+     -43.75,
+     -25.0
+    ],
+    "standoff_centre_xz": [
+     -43.754,
+     -25.0
+    ],
+    "offset_mm": 0.004,
+    "standoff_back_y": 11.15,
+    "post_tip_y": 11.15
+   },
+   {
+    "post_axis_xz": [
+     48.25,
+     25.0
+    ],
+    "standoff_centre_xz": [
+     48.242,
+     25.008
+    ],
+    "offset_mm": 0.012,
+    "standoff_back_y": 11.15,
+    "post_tip_y": 11.15
+   },
+   {
+    "post_axis_xz": [
+     48.25,
+     -25.0
+    ],
+    "standoff_centre_xz": [
+     48.246,
+     -24.992
+    ],
+    "offset_mm": 0.009,
+    "standoff_back_y": 11.15,
+    "post_tip_y": 11.15
+   }
+  ],
+  "standoff_pattern_mm": [
+   92.004,
+   50.008
+  ],
+  "pattern_offset_to_USB_end_mm": 2.244,
+  "screw_path_probe": [
+   {
+    "xz": [
+     -43.75,
+     25.0
+    ],
+    "material_in_dia2_screw_path_mm3": 0.0
+   },
+   {
+    "xz": [
+     -43.75,
+     -25.0
+    ],
+    "material_in_dia2_screw_path_mm3": 0.0
+   },
+   {
+    "xz": [
+     48.25,
+     25.0
+    ],
+    "material_in_dia2_screw_path_mm3": 0.0001
+   },
+   {
+    "xz": [
+     48.25,
+     -25.0
+    ],
+    "material_in_dia2_screw_path_mm3": -0.0001
+   }
+  ],
+  "screw_tip_to_lcd_module_or_glass_mm": [
+   3.59,
+   3.59,
+   3.59,
+   3.59
+  ],
+  "mic_tubes": [
+   {
+    "mic": "MIC1",
+    "tube_axis_xz": [
+     42.295,
+     27.51
+    ],
+    "mic_centre_xz": [
+     42.292,
+     27.508
+    ],
+    "offset_mm": 0.004,
+    "mic_top_y": 8.13,
+    "tube_tip_y": 8.530000000000001
+   },
+   {
+    "mic": "MIC2",
+    "tube_axis_xz": [
+     42.295,
+     -27.34
+    ],
+    "mic_centre_xz": [
+     42.296,
+     -27.342
+    ],
+    "offset_mm": 0.003,
+    "mic_top_y": 8.13,
+    "tube_tip_y": 8.530000000000001
+   }
+  ],
+  "usb_c": [
+   {
+    "port": "uart",
+    "receptacle_centre_yz": [
+     8.32,
+     8.598
+    ],
+    "receptacle_face_x": 54.948,
+    "slot_margin_around_receptacle_shell": {
+     "y_lo": 1.92,
+     "y_hi": 1.92,
+     "z_lo": null,
+     "z_hi": 1.71
+    },
+    "plug_12x7_margin_per_side": {
+     "y": 0.5,
+     "z_outer": 0.5
+    },
+    "wall_outer_x": 65.9,
+    "face_to_outside_mm": 10.95
+   },
+   {
+    "port": "otg",
+    "receptacle_centre_yz": [
+     8.32,
+     -8.602
+    ],
+    "receptacle_face_x": 54.949,
+    "slot_margin_around_receptacle_shell": {
+     "y_lo": 1.92,
+     "y_hi": 1.92,
+     "z_lo": 1.71,
+     "z_hi": null
+    },
+    "plug_12x7_margin_per_side": {
+     "y": 0.5,
+     "z_outer": 0.5
+    },
+    "wall_outer_x": 65.9,
+    "face_to_outside_mm": 10.95
+   }
+  ],
+  "buttons": [
+   {
+    "button": "RESET",
+    "actuator_centre_xy": [
+     -9.309,
+     8.039
+    ],
+    "actuator_top_z": 30.404,
+    "hole_axis_xy": [
+     -9.31,
+     8.04
+    ],
+    "offset_mm": 0.002,
+    "hole_d": 1.8
+   },
+   {
+    "button": "BOOT",
+    "actuator_centre_xy": [
+     -17.659,
+     8.039
+    ],
+    "actuator_top_z": 30.403,
+    "hole_axis_xy": [
+     -17.66,
+     8.04
+    ],
+    "offset_mm": 0.002,
+    "hole_d": 1.8
+   },
+   {
+    "button": "POWER",
+    "actuator_centre_xy": [
+     -26.009,
+     8.039
+    ],
+    "actuator_top_z": 30.402,
+    "hole_axis_xy": [
+     -26.01,
+     8.04
+    ],
+    "offset_mm": 0.002,
+    "hole_d": 2.2
+   }
+  ],
+  "speaker_lead": {
+   "header_bbox": [
+    28.362,
+    34.122,
+    7.15,
+    11.5,
+    24.142,
+    28.942
+   ],
+   "plug_entry": "from -Z (board centre side)",
+   "routed_length_mm_from_speaker_plusX_edge": 30.3,
+   "included_lead_mm_reported": 50,
+   "slack_mm": 19.7
+  }
+ },
+ "seconds": 126.6
+}

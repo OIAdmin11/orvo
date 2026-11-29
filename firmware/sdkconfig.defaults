@@ -1,0 +1,80 @@
+# Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 all-in-one board
+# (ESP32-P4NRW32: 32 MB in-package PSRAM, 32 MB GD25Q256 NOR flash, built-in 480x800 ST7701
+# 2-lane MIPI-DSI panel, GT911 touch, ES8311 + ES7210 audio, ESP32-C6 Wi-Fi over SDIO).
+# Base values copied from Waveshare's ESP32-P4-WIFI6-Touch-LCD-4.3 examples
+# (examples/esp-idf/06_I2SCodec + 07_Displaycolorbar sdkconfig.defaults).
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+CONFIG_BOOTLOADER_LOG_LEVEL=2
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=10240
+CONFIG_FREERTOS_HZ=1000
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+
+# Chip revision: Waveshare's default product profile (rev v3.0+ silicon, 250 MHz PSRAM).
+# For a pre-v3 (v1.x) chip, build with sdkconfig.defaults.rev1 on top (see PORT_PLAN.md).
+CONFIG_ESP32P4_REV_MIN_300=y
+CONFIG_SPIRAM_SPEED_250M=y
+
+# Console on the CH343 "USB TO UART" port (UART0, 115200)
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_NUM=0
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+
+# Display: the board BSP has a single fixed panel (no LCD type select); 2 DPI frame buffers
+CONFIG_BSP_LCD_COLOR_FORMAT_RGB565=y
+CONFIG_BSP_LCD_DPI_BUFFER_NUMS=2
+
+# ---- Orvo voice --------------------------------------------------------------
+# Wi-Fi through the ESP32-C6 (ESP-Hosted over SDIO); same as Waveshare 10_wifistation.
+# Big buffers (reply audio, frame buffers) come from PSRAM via malloc
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+# TCP: a little more room for the always-on mic stream + TTS bursts
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=16384
+CONFIG_LWIP_TCP_WND_DEFAULT=16384
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=32
+CONFIG_LWIP_MAX_SOCKETS=24
+# web dashboard / setup portal (port 80): room for phone browsers' long headers
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1536
+# ESP-Hosted (C6 Wi-Fi over SDIO) stays in its default streaming mode (what the C6 firmware speaks; the fixed-size
+# "RX_MAX_SIZE" mode lost sync with it and wedged Wi-Fi in testing). Streaming mode grows a contiguous
+# internal-DMA buffer to the biggest burst and asserts if that fails (fw 1.5.1 reboot during replies),
+# so internal RAM is kept for it: small mallocs may live in PSRAM, Wi-Fi/lwIP buffers go to PSRAM, and
+# 80 KB of internal RAM is reserved for DMA / explicitly-internal allocations only.
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=81920
+# default event loop task ("sys_evt"): only ~650 B of its 2304 B stack was left with Wi-Fi + IP + mDNS handlers
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=3584
+# :diag / /status "diag": per-task stack headroom (uxTaskGetSystemState)
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+# pthreads (orvo_sat): default stack, overridden per thread
+CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=6144
+
+# v1.3 screen modes: long file names for photos
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_ORVO_PHOTOS_SDCARD=y
+CONFIG_ORVO_TOUCH=y
+
+# Music player (sendspin-cpp): player + controller + metadata + artwork; FLAC/PCM only
+CONFIG_ORVO_MUSIC=y
+CONFIG_SENDSPIN_ENABLE_PLAYER=y
+CONFIG_SENDSPIN_ENABLE_CONTROLLER=y
+CONFIG_SENDSPIN_ENABLE_METADATA=y
+CONFIG_SENDSPIN_ENABLE_ARTWORK=y
+# CONFIG_SENDSPIN_ENABLE_OPUS is not set
+# CONFIG_SENDSPIN_ENABLE_COLOR is not set
+# CONFIG_SENDSPIN_ENABLE_VISUALIZER is not set
+# CONFIG_SENDSPIN_ENABLE_SOURCE is not set
+# big statics marked EXT_RAM_BSS_ATTR (renderer, scene, settings rows, chime) live in PSRAM so
+# internal RAM stays free for ESP-Hosted SDIO DMA buffers (v1.5.3 TTS-burst crash)
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" shape-rendering="geometricPrecision">
+  <rect x="0.00" y="0.00" width="800.00" height="480.00" fill="#8FCFB8" stroke="none" stroke-width="0"/>
+    <rect x="284.00" y="184.00" width="48.00" height="48.00" rx="12.00" ry="12.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <rect x="468.00" y="184.00" width="48.00" height="48.00" rx="12.00" ry="12.00" fill="#1A221F" stroke="none" stroke-width="0"/>
+    <path d="M 354.00 308.00 L 360.34 306.95 L 366.44 306.03 L 372.34 305.26 L 378.08 304.62 L 383.68 304.13 L 389.17 303.78 L 394.60 303.57 L 400.00 303.50 L 405.40 303.57 L 410.83 303.78 L 416.32 304.13 L 421.92 304.62 L 427.66 305.26 L 433.56 306.03 L 439.66 306.95 L 446.00 308.00 L 443.26 313.57 L 440.24 318.66 L 436.95 323.26 L 433.44 327.38 L 429.71 331.01 L 425.80 334.16 L 421.74 336.82 L 417.55 339.00 L 413.25 340.70 L 408.88 341.91 L 404.45 342.63 L 400.00 342.88 L 395.55 342.63 L 391.12 341.91 L 386.75 340.70 L 382.45 339.00 L 378.26 336.82 L 374.20 334.16 L 370.29 331.01 L 366.56 327.38 L 363.05 323.26 L 359.76 318.66 L 356.74 313.57 L 354.00 308.00 Z" fill="#1A221F" stroke="none" stroke-width="0.00" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

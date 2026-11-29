@@ -1,0 +1,1074 @@
+{
+ "concept": "tv",
+ "overall_mm": {
+  "total_W": 121.7,
+  "total_H": 87.5,
+  "total_D": 34.6,
+  "body_W": 116.7,
+  "body_H": 73.5,
+  "body_D": 33.0
+ },
+ "parts": [
+  {
+   "name": "tv_front_shell",
+   "color": "white",
+   "qty": 1,
+   "orient": "front_down",
+   "supports": "none",
+   "print_bbox": [
+    116.7,
+    73.5,
+    8.5
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 12.9
+  },
+  {
+   "name": "tv_back_shell",
+   "color": "white",
+   "qty": 1,
+   "orient": "back_down",
+   "supports": "none (bridges over grille/pin holes only)",
+   "print_bbox": [
+    116.7,
+    73.5,
+    26.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 38.7
+  },
+  {
+   "name": "tv_bezel",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "front_down",
+   "supports": "none (flange up)",
+   "print_bbox": [
+    97.6,
+    63.0,
+    2.8
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 2.7
+  },
+  {
+   "name": "tv_dial",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "right_down",
+   "supports": "none (flat knurled face down, peg up)",
+   "print_bbox": [
+    13.9,
+    14.0,
+    9.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 0.7
+  },
+  {
+   "name": "tv_foot_L",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "bottom_down",
+   "supports": "none",
+   "print_bbox": [
+    18.0,
+    18.0,
+    18.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 2.4
+  },
+  {
+   "name": "tv_foot_R",
+   "color": "bronze",
+   "qty": 1,
+   "orient": "bottom_down",
+   "supports": "none",
+   "print_bbox": [
+    18.0,
+    18.0,
+    18.0
+   ],
+   "fits_P1S": true,
+   "volume_cm3": 2.4
+  }
+ ],
+ "plates": {
+  "white": [
+   "tv/tv_white_plate1.3mf"
+  ],
+  "bronze": [
+   "tv/tv_bronze_plate1.3mf"
+  ]
+ },
+ "shell_vs_hardware": [
+  {
+   "part": "tv_front_shell",
+   "component": "display",
+   "min_clearance_mm": 0.01,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "display_backplate",
+   "min_clearance_mm": 9.823,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "display_adapter",
+   "min_clearance_mm": 8.755,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "display_corner_standoffs",
+   "min_clearance_mm": 2.285,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "display_pi_standoffs",
+   "min_clearance_mm": 5.82,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_pcb",
+   "min_clearance_mm": 7.574,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_rj45",
+   "min_clearance_mm": 10.157,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_usb_a_1",
+   "min_clearance_mm": 9.512,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_usb_a_2",
+   "min_clearance_mm": 11.601,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_header40",
+   "min_clearance_mm": 9.451,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_hdr_poe",
+   "min_clearance_mm": 13.94,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_hdr_hostdev",
+   "min_clearance_mm": 22.277,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_p4_module",
+   "min_clearance_mm": 16.53,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_fpc_conn",
+   "min_clearance_mm": 8.772,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_usb_c_uart",
+   "min_clearance_mm": 8.341,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_usb_c_usb",
+   "min_clearance_mm": 8.341,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_boot_rst",
+   "min_clearance_mm": 12.621,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_c6uart_5v",
+   "min_clearance_mm": 12.979,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_spk_conn",
+   "min_clearance_mm": 14.615,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "p4_mic",
+   "min_clearance_mm": 9.731,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "keepout_fpc_fold",
+   "min_clearance_mm": 1.453,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "keepout_usbc_plug",
+   "min_clearance_mm": 3.57,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "speaker",
+   "min_clearance_mm": 4.125,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_front_shell",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 12.799,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "display",
+   "min_clearance_mm": 0.426,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "display_backplate",
+   "min_clearance_mm": 4.924,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "display_adapter",
+   "min_clearance_mm": 4.125,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "display_corner_standoffs",
+   "min_clearance_mm": 0.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "display_pi_standoffs",
+   "min_clearance_mm": 1.6,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_pcb",
+   "min_clearance_mm": 0.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_rj45",
+   "min_clearance_mm": 1.703,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_usb_a_1",
+   "min_clearance_mm": 0.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_usb_a_2",
+   "min_clearance_mm": 0.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_header40",
+   "min_clearance_mm": 1.1,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_hdr_poe",
+   "min_clearance_mm": 1.0,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_hdr_hostdev",
+   "min_clearance_mm": 8.1,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_p4_module",
+   "min_clearance_mm": 11.23,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_fpc_conn",
+   "min_clearance_mm": 1.7,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_usb_c_uart",
+   "min_clearance_mm": 0.4,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_usb_c_usb",
+   "min_clearance_mm": 5.45,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_boot_rst",
+   "min_clearance_mm": 0.1,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_c6uart_5v",
+   "min_clearance_mm": 1.4,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_spk_conn",
+   "min_clearance_mm": 2.687,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "p4_mic",
+   "min_clearance_mm": 0.6,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "keepout_fpc_fold",
+   "min_clearance_mm": 2.341,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "keepout_usbc_plug",
+   "min_clearance_mm": 0.5,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "speaker",
+   "min_clearance_mm": 0.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_back_shell",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 0.2,
+   "overlap_mm3": 0
+  }
+ ],
+ "accents_vs_hardware": [
+  {
+   "part": "tv_bezel",
+   "component": "display",
+   "min_clearance_mm": 0.8,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "display_backplate",
+   "min_clearance_mm": 9.277,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "display_adapter",
+   "min_clearance_mm": 8.372,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "display_corner_standoffs",
+   "min_clearance_mm": 7.382,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "display_pi_standoffs",
+   "min_clearance_mm": 6.6,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_pcb",
+   "min_clearance_mm": 11.6,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_rj45",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_usb_a_1",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_usb_a_2",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_header40",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_hdr_poe",
+   "min_clearance_mm": 14.308,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_hdr_hostdev",
+   "min_clearance_mm": 21.602,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_p4_module",
+   "min_clearance_mm": 16.275,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_fpc_conn",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_usb_c_uart",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_usb_c_usb",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_boot_rst",
+   "min_clearance_mm": 13.231,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_c6uart_5v",
+   "min_clearance_mm": 13.416,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_spk_conn",
+   "min_clearance_mm": 14.635,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "p4_mic",
+   "min_clearance_mm": 13.2,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "keepout_fpc_fold",
+   "min_clearance_mm": 6.825,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "keepout_usbc_plug",
+   "min_clearance_mm": 10.955,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "speaker",
+   "min_clearance_mm": 7.8,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_bezel",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 18.955,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "display",
+   "min_clearance_mm": 5.28,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "display_backplate",
+   "min_clearance_mm": 31.562,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "display_adapter",
+   "min_clearance_mm": 17.084,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "display_corner_standoffs",
+   "min_clearance_mm": 6.229,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "display_pi_standoffs",
+   "min_clearance_mm": 13.378,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_pcb",
+   "min_clearance_mm": 12.035,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_rj45",
+   "min_clearance_mm": 78.15,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_usb_a_1",
+   "min_clearance_mm": 88.979,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_usb_a_2",
+   "min_clearance_mm": 83.833,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_header40",
+   "min_clearance_mm": 43.655,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_hdr_poe",
+   "min_clearance_mm": 70.866,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_hdr_hostdev",
+   "min_clearance_mm": 80.183,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_p4_module",
+   "min_clearance_mm": 29.618,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_fpc_conn",
+   "min_clearance_mm": 56.35,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_usb_c_uart",
+   "min_clearance_mm": 18.25,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_usb_c_usb",
+   "min_clearance_mm": 33.65,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_boot_rst",
+   "min_clearance_mm": 12.749,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_c6uart_5v",
+   "min_clearance_mm": 21.567,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_spk_conn",
+   "min_clearance_mm": 83.899,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "p4_mic",
+   "min_clearance_mm": 90.216,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "keepout_fpc_fold",
+   "min_clearance_mm": 54.424,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "keepout_usbc_plug",
+   "min_clearance_mm": 17.436,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "speaker",
+   "min_clearance_mm": 13.371,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_dial",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 42.734,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "display",
+   "min_clearance_mm": 5.28,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "display_backplate",
+   "min_clearance_mm": 17.17,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "display_adapter",
+   "min_clearance_mm": 67.491,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "display_corner_standoffs",
+   "min_clearance_mm": 5.449,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "display_pi_standoffs",
+   "min_clearance_mm": 22.916,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_pcb",
+   "min_clearance_mm": 5.628,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_rj45",
+   "min_clearance_mm": 6.85,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_usb_a_1",
+   "min_clearance_mm": 43.95,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_usb_a_2",
+   "min_clearance_mm": 25.95,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_header40",
+   "min_clearance_mm": 60.575,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_hdr_poe",
+   "min_clearance_mm": 25.066,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_hdr_hostdev",
+   "min_clearance_mm": 32.081,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_p4_module",
+   "min_clearance_mm": 48.704,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_fpc_conn",
+   "min_clearance_mm": 27.56,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_usb_c_uart",
+   "min_clearance_mm": 66.949,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_usb_c_usb",
+   "min_clearance_mm": 52.012,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_boot_rst",
+   "min_clearance_mm": 82.232,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_c6uart_5v",
+   "min_clearance_mm": 85.358,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_spk_conn",
+   "min_clearance_mm": 49.077,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "p4_mic",
+   "min_clearance_mm": 59.551,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "keepout_fpc_fold",
+   "min_clearance_mm": 25.454,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "keepout_usbc_plug",
+   "min_clearance_mm": 62.785,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "speaker",
+   "min_clearance_mm": 90.391,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_L",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 53.157,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "display",
+   "min_clearance_mm": 5.28,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "display_backplate",
+   "min_clearance_mm": 24.761,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "display_adapter",
+   "min_clearance_mm": 15.16,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "display_corner_standoffs",
+   "min_clearance_mm": 5.449,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "display_pi_standoffs",
+   "min_clearance_mm": 8.358,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_pcb",
+   "min_clearance_mm": 5.628,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_rj45",
+   "min_clearance_mm": 65.42,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_usb_a_1",
+   "min_clearance_mm": 84.025,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_usb_a_2",
+   "min_clearance_mm": 75.22,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_header40",
+   "min_clearance_mm": 53.715,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_hdr_poe",
+   "min_clearance_mm": 59.618,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_hdr_hostdev",
+   "min_clearance_mm": 71.918,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_p4_module",
+   "min_clearance_mm": 28.702,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_fpc_conn",
+   "min_clearance_mm": 43.79,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_usb_c_uart",
+   "min_clearance_mm": 9.085,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_usb_c_usb",
+   "min_clearance_mm": 21.694,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_boot_rst",
+   "min_clearance_mm": 15.989,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_c6uart_5v",
+   "min_clearance_mm": 29.272,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_spk_conn",
+   "min_clearance_mm": 79.887,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "p4_mic",
+   "min_clearance_mm": 88.151,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "keepout_fpc_fold",
+   "min_clearance_mm": 40.976,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "keepout_usbc_plug",
+   "min_clearance_mm": 0.215,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "speaker",
+   "min_clearance_mm": 26.75,
+   "overlap_mm3": 0
+  },
+  {
+   "part": "tv_foot_R",
+   "component": "keepout_spk_lead",
+   "min_clearance_mm": 50.091,
+   "overlap_mm3": 0
+  }
+ ],
+ "accents_overlapping_shells": [],
+ "shell_vs_shell": [
+  {
+   "a": "tv_front_shell",
+   "b": "tv_back_shell",
+   "overlap_mm3": 0
+  }
+ ],
+ "hardware_self_overlaps": [
+  [
+   "p4_usb_c_uart",
+   "keepout_usbc_plug",
+   0.62
+  ]
+ ],
+ "notes": {
+  "clamp_screws": [
+   {
+    "x": -50.0,
+    "z": -28.0,
+    "outer_surface_y": 31.0,
+    "head_seat_y": 30.8,
+    "head_recess": 0.2
+   },
+   {
+    "x": -50.0,
+    "z": 28.0,
+    "outer_surface_y": 31.0,
+    "head_seat_y": 30.8,
+    "head_recess": 0.2
+   },
+   {
+    "x": 50.0,
+    "z": -28.0,
+    "outer_surface_y": 31.0,
+    "head_seat_y": 30.8,
+    "head_recess": 0.2
+   },
+   {
+    "x": 50.0,
+    "z": 28.0,
+    "outer_surface_y": 31.0,
+    "head_seat_y": 30.8,
+    "head_recess": 0.2
+   }
+  ],
+  "plug_port": "uart",
+  "p4_posts": [
+   {
+    "board_hole_bx_bz": [
+     3.5,
+     3.5
+    ],
+    "x": 39.0,
+    "z": 24.5,
+    "post_tip_y": 12.4,
+    "head_seat_y": 27.8,
+    "screw": "M2.5x20"
+   },
+   {
+    "board_hole_bx_bz": [
+     61.5,
+     3.5
+    ],
+    "x": -19.0,
+    "z": 24.5,
+    "post_tip_y": 12.4,
+    "head_seat_y": 27.8,
+    "screw": "M2.5x20"
+   },
+   {
+    "board_hole_bx_bz": [
+     3.5,
+     52.5
+    ],
+    "x": 39.0,
+    "z": -24.5,
+    "post_tip_y": 12.4,
+    "head_seat_y": 27.8,
+    "screw": "M2.5x20"
+   },
+   {
+    "board_hole_bx_bz": [
+     61.5,
+     52.5
+    ],
+    "x": -19.0,
+    "z": -24.5,
+    "post_tip_y": 12.4,
+    "head_seat_y": 27.8,
+    "screw": "M2.5x20"
+   }
+  ],
+  "usb_slot_x_y": [
+   24.79,
+   37.78,
+   9.57,
+   17.57
+  ],
+  "feet_x": 46.5
+ }
+}

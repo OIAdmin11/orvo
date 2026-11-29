@@ -1,0 +1,8 @@
+## Waveshare's official BSP for the ESP32-P4 boards (same version their
+## 13_Displaycolorbar / 14_lvgl_demo_v9 examples pin). It brings up the
+## MIPI-DSI bus, the ST7701S panel for the 4-DSI-TOUCH-A and the I2C backlight.
+## (The BSP also pulls in LVGL; this project draws the face itself and does not
+## start LVGL.)
+dependencies:
+  idf: ">=5.5.0"
+  waveshare/esp32_p4_platform: "2.0.1"

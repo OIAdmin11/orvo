@@ -1,0 +1,8 @@
+# Pre-v3 ESP32-P4 silicon (chip revision v1.x, e.g. v1.3): apply on top of sdkconfig.defaults.
+# Matches Waveshare's config/ci/rev1_3.defaults for this board: legacy MIPI PHY PLL reference
+# (picked automatically by ESP-IDF) and 200 MHz PSRAM.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_100=y
+# CONFIG_ESP32P4_REV_MIN_300 is not set
+CONFIG_SPIRAM_SPEED_200M=y
+# CONFIG_SPIRAM_SPEED_250M is not set
