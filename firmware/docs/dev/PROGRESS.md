@@ -1,3 +1,18 @@
+## v1.5.12 (Nov 30 2026)
+- Weather card: a weather question in the transcript ("what's the weather", "will it rain tomorrow",
+  "forecast", "do I need an umbrella", "how cold is it outside") brings up an animated full-screen scene:
+  procedural sun, moon + stars, clouds, rain, pouring rain, snow, sleet, hail, lightning, fog, wind
+  (components/screen_ui/sui_wx_art.c), a card with temperature, condition, high / low, humidity / wind and
+  a tip from mini Orvo, and a strip with the next 6 hours, or the next days ("tomorrow" shows tomorrow
+  in the card and highlights it). Stays while the reply plays + 12 s (max 2 min), a touch closes it,
+  never over Settings or setup. Fades in / out over 0.35 s.
+- Cheap: static layer drawn once per push / view; only the 380x300 art area is redrawn, at 15 fps; the
+  mode underneath isn't drawn while the card is opaque. Two extra 750 KB frames in PSRAM.
+- Data: homeassistant/packages/orvo_weather.yaml pushes the weather entity + weather.get_forecasts
+  (hourly + daily) to POST /weather every 10 min, on change and at start-up (no token on Orvo).
+  GET /weather shows what Orvo has. Optional script "Weather forecast" for AI agents.
+- screen_sim weather <dir> [frames]: one still per condition; screen_sim test covers parser, matcher, timing.
+
 ## v1.5.11 (Nov 30 2026)
 - Timers on screen: the soonest timer counts down in a pill at the top left (name, paused, "+N" more
   timers; on the calendar over its "Updated" line, on Now Playing under the card; hidden in Settings).

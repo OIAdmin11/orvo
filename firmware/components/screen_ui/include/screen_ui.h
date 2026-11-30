@@ -1,17 +1,12 @@
-// screen_ui -- Orvo's screen modes (Face / Photos / Calendar / Now Playing / Settings): portable C,
-// no ESP-IDF deps.
-//
-// The same files build into the firmware (component "screen_ui") and into the desktop
-// mockup tool (tools/screen_sim), so the PNGs in docs/screens/ are drawn by the real code.
-//
+// screen_ui -- Orvo's screen modes (Face / Photos / Calendar / Now Playing / Settings): portable C, no ESP-IDF deps.
+// The same files build into the firmware and into tools/screen_sim, so docs/screens/ is drawn by the real code.
 //   sui_gfx.h / sui_gfx.c, sui_gfx_fx.c, sui_text.c, sui_icons.c   drawing on the 800x480 RGB565 canvas
 //   sui_fonts.c        generated Nunito glyph atlases (tools/make_ui_fonts.py)
 //   sui_media.h        data models: calendar, now playing, slideshow
 //   sui_views.c, sui_view_cal.c   calendar view, photo overlays (clock, controls), toast, quick menu
 //   sui_mode.c, sui_mgr.c         mode manager: gestures, idle slideshow, voice interrupts, schedule
 //   sui_cal.c          calendar model + parser for the JSON the home hub pushes to POST /calendar
-//   sui_show.c         slideshow player (cover crop, Ken Burns drift, crossfade)
-//   sui_music.c        Now Playing: cover art, track / book, progress, transport + volume
+//   sui_show.c, sui_music.c   slideshow player (crossfade, Ken Burns); Now Playing (art, transport, volume)
 //   sui_settings*.c    Settings: Wi-Fi, display, sound, schedule, language, about
 //   sui_compose.c      per-frame composition of the layers above
 //
@@ -30,6 +25,7 @@ extern "C" {
 #include "sui_media.h"   // calendar / now-playing / slideshow data models
 #include "sui_ramble.h"  // when Orvo tells a story on his own
 #include "sui_timer.h"   // voice timers: countdown pill, "Time's up!" card
+#include "sui_weather.h" // the weather card
 
 /* ================================================================== modes + config */
 typedef enum { SUI_MODE_FACE = 0, SUI_MODE_PHOTOS, SUI_MODE_CALENDAR, SUI_MODE_MUSIC, SUI_MODE_SETTINGS, SUI_MODE_COUNT } sui_mode_t;
@@ -313,7 +309,6 @@ bool sui_set_gesture(sui_mgr_t *m, const sui_gesture_t *g);
 typedef enum { SUI_VC_NONE = 0, SUI_VC_FACE, SUI_VC_PHOTOS, SUI_VC_CALENDAR, SUI_VC_NEXT, SUI_VC_PREV, SUI_VC_PAUSE, SUI_VC_RESUME,
                SUI_VC_MUSIC, SUI_VC_SETTINGS, SUI_VC_QUIET, SUI_VC_UNQUIET } sui_vc_t;
 sui_vc_t sui_voice_command(const char *transcript);
-
 /* ================================================================== views */
 typedef struct {
     bool h24;
@@ -337,7 +332,6 @@ void sui_view_paused_badge(sui_gfx_t *g, float a01);
 // controls bar hit test: -1 none, 0 prev, 1 play/pause, 2 next, 3 face
 int sui_controls_hit(float x, float y);
 bool sui_cal_pin_hit(float x, float y);
-
 /* ================================================================== now playing */
 // background behind Now Playing: the cover blown up, frosted and washed light (or the default
 // seafoam backdrop without art). Render once per art change.
@@ -384,6 +378,7 @@ typedef struct {
     uint16_t *set_frame;         // scratch frames for Settings (SUI_W*SUI_H each; NULL = no Settings)
     uint16_t *set_static;
     const sui_timer_t *timer;    // voice timers (NULL = none)
+    sui_wx_t *wx;                // the weather card (NULL = none)
     // private
     uint32_t cal_key;
     float cal_enter, photos_enter, music_enter, music_t;

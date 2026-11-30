@@ -45,6 +45,7 @@ esp_err_t portal_h_music_art(httpd_req_t *req);
 
 static inline esp_err_t h_calendar_get(httpd_req_t *req) { return portal_send_text_json(req, screen_app_calendar_json(), NULL); }
 esp_err_t portal_h_calendar_post(httpd_req_t *req);
+esp_err_t portal_h_weather(httpd_req_t *req);       // GET status / POST a weather push
 esp_err_t portal_h_photos_list(httpd_req_t *req);
 esp_err_t portal_h_photos_upload(httpd_req_t *req);
 esp_err_t portal_h_photos_delete(httpd_req_t *req);

@@ -1,7 +1,7 @@
 # Orvo
 
 **Orvo is an open-source desk robot voice assistant for the ESP32-P4.** It is a little retro-TV
-robot with an animated face, a photo frame, a calendar, a Now Playing screen, on-screen timers and a
+robot with an animated face, a photo frame, a calendar, a Now Playing screen, on-screen timers, animated weather and a
 wake-word voice assistant ("Hey Orvo"). Everything is set up on its touch screen: no app, no account, no cloud
 service required.
 
@@ -27,13 +27,13 @@ service required.
    pipx install esptool
    esptool --chip esp32p4 -p /dev/ttyACM0 chip_id    # "revision v3.x" -> rev3, "v1.x" -> rev1
    ```
-3. **Flash the prebuilt firmware.** Download `orvo-v1.5.11-rev3-flash.zip` (or `-rev1-`) from
-   [Releases](https://github.com/OIAdmin11/orvo/releases/tag/v1.5.11), then:
+3. **Flash the prebuilt firmware.** Download `orvo-v1.5.12-rev3-flash.zip` (or `-rev1-`) from
+   [Releases](https://github.com/OIAdmin11/orvo/releases/tag/v1.5.12), then:
    ```bash
-   unzip orvo-v1.5.11-rev3-flash.zip && cd orvo-v1.5.11-rev3
+   unzip orvo-v1.5.12-rev3-flash.zip && cd orvo-v1.5.12-rev3
    esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 --before default_reset --after hard_reset \
      write_flash --flash_mode dio --flash_size 32MB --flash_freq 80m \
-     0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
+     0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.12-rev3.bin
    ```
    For rev1, use the `-rev1` names. If it won't connect, hold **BOOT**, tap **RST**, release
    **BOOT** and retry.
@@ -43,7 +43,7 @@ service required.
    discovered **Wyoming Protocol** device. If it isn't listed, add **Wyoming Protocol** with the
    host and port **10700** shown on Orvo's screen. Then choose the voice assistant Orvo should use.
    For the "Hey Orvo" wake word, see [wakeword/](wakeword/). For voice pipeline setup, see
-   [firmware/README.md](firmware/README.md#5-home-assistant-setup). For the optional screen, music
+   [firmware/README.md](firmware/README.md#5-home-assistant-setup). For the optional screen, weather, timer, music
    and story packages, see [firmware/homeassistant/INSTALL.md](firmware/homeassistant/INSTALL.md).
 6. **Print the housing (optional).** Print `tv3_white_plate1.3mf` and `tv3_bronze_plate1.3mf`
    (from the release or `cad/housings-v3/tv/`) in PLA with no supports, then assemble it with
@@ -100,7 +100,7 @@ ESP-IDF:
 ```bash
 esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 --before default_reset --after hard_reset \
   write_flash --flash_mode dio --flash_size 32MB --flash_freq 80m \
-  0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
+  0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.12-rev3.bin
 ```
 
 If it can't connect, hold **BOOT**, tap **RST**, release **BOOT** and try again. Full details
@@ -127,5 +127,5 @@ intents and text-to-speech. Server setup is in
 
 ## Status
 
-Firmware **v1.5.11**. See [firmware/docs/dev/PROGRESS.md](firmware/docs/dev/PROGRESS.md) for the
+Firmware **v1.5.12**. See [firmware/docs/dev/PROGRESS.md](firmware/docs/dev/PROGRESS.md) for the
 change log. The wake word model is experimental (trained on synthetic voices).

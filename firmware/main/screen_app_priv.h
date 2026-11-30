@@ -53,7 +53,7 @@ typedef struct {
 } app_cfg_t;
 
 typedef enum {
-    CMD_MODE, CMD_CLEAR, CMD_SKIP, CMD_PAUSE, CMD_PIN, CMD_GESTURE, CMD_SHOW_PHOTO,
+    CMD_MODE, CMD_CLEAR, CMD_SKIP, CMD_PAUSE, CMD_PIN, CMD_GESTURE, CMD_SHOW_PHOTO, CMD_WEATHER,
 } cmd_kind_t;
 
 typedef struct {
@@ -143,6 +143,11 @@ void scr_music_update(void);
 void scr_quiet_tapped(void);
 const sui_timer_t *scr_timer_update(float dt);   // scr_timer.c
 bool scr_timer_gesture(const sui_gesture_t *g);
+void scr_weather_init(void);                     // scr_weather.c
+void scr_weather_heard(const char *text);
+void scr_weather_cmd(int ask);
+bool scr_weather_gesture(const sui_gesture_t *g);
+sui_wx_t *scr_weather_update(float dt, bool conv);
 void scr_ramble_tick(float dt, bool conv, bool hold);
 void scr_ramble_send(int arg);
 void scr_ramble_status(cJSON *j);

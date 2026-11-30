@@ -1,4 +1,4 @@
-// portal_screen.c -- web API for the screen modes: screen / music / calendar / photos endpoints.
+// portal_screen.c -- web API for the screen modes: screen / music / calendar / weather / photos endpoints.
 #include "portal_priv.h"
 
 static const char *TAG = "portal";
@@ -117,6 +117,17 @@ esp_err_t portal_h_calendar_post(httpd_req_t *req)
     if (!b) return portal_reply(req, false, "calendar JSON missing or too big (max 96 KB)");
     char msg[96];
     esp_err_t e = screen_app_calendar_push(b, msg, sizeof(msg));
+    free(b);
+    return portal_reply(req, e == ESP_OK, msg);
+}
+
+esp_err_t portal_h_weather(httpd_req_t *req)
+{
+    if (req->method == HTTP_GET) return portal_send_text_json(req, screen_app_weather_json(), NULL);
+    char *b = portal_read_body_alloc(req, 16 * 1024);
+    if (!b) return portal_reply(req, false, "weather JSON missing or too big (max 16 KB)");
+    char msg[96];
+    esp_err_t e = screen_app_weather_push(b, msg, sizeof(msg));
     free(b);
     return portal_reply(req, e == ESP_OK, msg);
 }

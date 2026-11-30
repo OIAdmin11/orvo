@@ -57,6 +57,7 @@ bool s_setup_done;
 static void on_voice(face_voice_ev_t ev, const char *text, void *ctx)
 {
     if (ev == FV_EV_TRANSCRIPT && text) orvo_music_note_transcript(text);   // "pause the music": no auto-resume
+    if (ev == FV_EV_TRANSCRIPT && text) scr_weather_heard(text);            // "will it rain?": the weather card
     if (ev != FV_EV_TRANSCRIPT || !text || !s_cfg.ui.voice_local) return;
     bool priv = s_cfg.ui.privacy;
     sui_vc_t vc = sui_voice_command(text);
@@ -172,6 +173,7 @@ esp_err_t screen_app_start(face_voice_t *voice)
     snprintf(s_wifi.fw, sizeof(s_wifi.fw), "%s", esp_app_get_description()->version);
     snprintf(s_wifi.source_url, sizeof(s_wifi.source_url), "%s", CONFIG_ORVO_SOURCE_URL);
     s_ctx.wifi = &s_wifi;
+    scr_weather_init();
     if (!s_ctx.photo_frame || !s_ctx.cal_frame || !s_ctx.out || !backdrop || !s_ctx.tmp || !s_show || !s_cal || !s_cal_stage)
         return ESP_ERR_NO_MEM;
 
@@ -232,8 +234,9 @@ static void do_cmd(const cmd_t *c)
         m->chime = SUI_CHIME_TAP;
         break;
     case CMD_PIN: sui_mgr_set_pin(m, c->arg != 0); break;
+    case CMD_WEATHER: scr_weather_cmd(c->arg); break;
     case CMD_GESTURE: {
-        if (scr_timer_gesture(&c->g)) break;          // a ringing timer's card takes every touch
+        if (scr_timer_gesture(&c->g) || scr_weather_gesture(&c->g)) break;   // timer / weather cards take touches first
         sui_action_t a = sui_mgr_gesture(m, &c->g);
         switch (a) {
         case SUI_ACT_NEXT_PHOTO: sui_show_skip(s_show, 1); break;
@@ -363,6 +366,7 @@ const uint16_t *screen_app_frame(const uint16_t *face_fb, float dt, bool face_ch
     xSemaphoreTake(s_cal_mu, portMAX_DELAY);
     s_ctx.face = face_fb;
     s_ctx.timer = scr_timer_update(dt);
+    s_ctx.wx = scr_weather_update(dt, conv);
     const uint16_t *out = sui_compose(m, &s_ctx, dt, face_changed, changed);
     xSemaphoreGive(s_cal_mu);
     publish();

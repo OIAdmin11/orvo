@@ -59,6 +59,14 @@ When it is done, Orvo chimes and shows **Time's up!** ([8b](screens/8b-timer-don
 tap **Dismiss**, say "Hey Orvo", or say "Hey Orvo, dismiss the timer". It stops by itself after
 5 minutes. In quiet mode the card still shows but there is no chime.
 
+## Weather
+
+Ask "Hey Orvo, what's the weather?", "will it rain tomorrow?" or "what's the forecast?". While Orvo
+answers, the screen shows the weather with moving sun, clouds, rain or snow, the temperature, today's
+high and low, and the next hours or days ([14](screens/14-weather-sunny.png),
+[days](screens/14-weather-week.png)). It goes away a few seconds after he finishes; tap to close it
+sooner. It needs the weather package on the smart-home server (see homeassistant/INSTALL.md).
+
 ## Settings
 
 Open Settings by swiping to it, or from the quick menu's gear. The icons along the top are the

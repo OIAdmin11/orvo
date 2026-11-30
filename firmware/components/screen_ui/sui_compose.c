@@ -38,15 +38,6 @@ static uint32_t music_key(const sui_mgr_t *m, const sui_ctx_t *c)
     return k | 1u;
 }
 
-static void copy_rect(uint16_t *dst, const uint16_t *src, int x, int y, int w, int h)
-{
-    if (x < 0) { w += x; x = 0; }
-    if (y < 0) { h += y; y = 0; }
-    if (x + w > SUI_W) w = SUI_W - x;
-    if (y + h > SUI_H) h = SUI_H - y;
-    for (int r = 0; r < h; r++) memcpy(dst + (size_t)(y + r) * SUI_W + x, src + (size_t)(y + r) * SUI_W + x, (size_t)w * 2);
-}
-
 static const uint16_t *music_frame(sui_mgr_t *m, sui_ctx_t *c, bool *dirty)
 {
     const sui_music_t *mu = c->music;
@@ -76,7 +67,7 @@ static const uint16_t *music_frame(sui_mgr_t *m, sui_ctx_t *c, bool *dirty)
         else {
             int r[2][4];
             sui_music_live_rects(r);
-            for (int i = 0; i < 2; i++) copy_rect(c->music_frame, c->music_static, r[i][0], r[i][1], r[i][2], r[i][3]);
+            for (int i = 0; i < 2; i++) sui_frame_copy_rect(c->music_frame, c->music_static, r[i][0], r[i][1], r[i][2], r[i][3]);
         }
         sui_gfx_init(&g, c->music_frame, c->tmp);
         sui_view_music_live(&g, mu, &o);
@@ -106,7 +97,7 @@ static const uint16_t *settings_frame(sui_mgr_t *m, sui_ctx_t *c, bool *dirty)
     uint32_t lk = n ? (uint32_t)(c->set_t * 20.f) * 7u + (uint32_t)n : 0u;
     if (full || lk != c->set_live_key) {
         if (full) sui_frame_copy(c->set_frame, c->set_static);
-        else for (int i = 0; i < n; i++) copy_rect(c->set_frame, c->set_static, r[i][0], r[i][1], r[i][2], r[i][3]);
+        else for (int i = 0; i < n; i++) sui_frame_copy_rect(c->set_frame, c->set_static, r[i][0], r[i][1], r[i][2], r[i][3]);
         sui_gfx_init(&g, c->set_frame, c->tmp);
         if (n) sui_view_settings_live(&g, m, c->wifi, c->set_t);
         c->set_live_key = lk;
@@ -181,8 +172,12 @@ const uint16_t *sui_compose(sui_mgr_t *m, sui_ctx_t *c, float dt, bool face_chan
 
     bool dirty = false;
     const uint16_t *base;
+    float wa = 0.f;                                 // the weather card covers everything but Settings
+    const uint16_t *wx = m->shown == SUI_MODE_SETTINGS ? NULL : sui_wx_frame(c->wx, c->tmp, c->now, m->cfg.h24, &wa, &dirty);
     bool face_involved = m->shown == SUI_MODE_FACE || (m->in_tr && m->from == SUI_MODE_FACE);
-    if (m->in_tr && m->from != m->shown) {
+    if (wx && wa >= 1.f) {
+        base = wx;                                  // opaque: the mode underneath isn't drawn at all
+    } else if (m->in_tr && m->from != m->shown) {
         const uint16_t *a = mode_frame(m, c, m->from, &dirty);
         const uint16_t *b = mode_frame(m, c, m->shown, &dirty);
         sui_frame_slide(c->out, a, b, tr, m->tr_dir);
@@ -191,7 +186,11 @@ const uint16_t *sui_compose(sui_mgr_t *m, sui_ctx_t *c, float dt, bool face_chan
     } else {
         base = mode_frame(m, c, m->shown, &dirty);
     }
-    if (face_involved && face_changed) dirty = true;
+    if (face_involved && face_changed && !(wx && wa >= 1.f)) dirty = true;
+    if (wx && wa < 1.f) {                           // fading in / out
+        sui_frame_blend(c->out, base, wx, (int)(wa * 255));
+        base = c->out;
+    }
 
     bool toast = m->toast_t >= 0.f && m->toast_t <= 2.2f;
     bool ctrl = m->shown == SUI_MODE_PHOTOS && m->ctrl_t >= 0.f;

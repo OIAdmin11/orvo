@@ -1,0 +1,102 @@
+# Orvo's weather card (firmware v1.5.12+): ask "what's the weather?" and Orvo shows an animated
+# weather scene (sun, clouds, rain, snow, storm, fog, wind, clear night) with the temperature,
+# high / low and a forecast strip while he answers.
+# Install: see ../INSTALL.md (replace ORVO_IP with Orvo's address and WEATHER_ENTITY with your
+# weather entity, e.g. weather.forecast_home).
+#
+# How it works: Orvo has no token and never asks this server for anything. This package pushes the
+# weather to him (POST http://ORVO_IP/weather) every 10 minutes, when it changes and at start-up.
+# Orvo spots a weather question in what you said and shows the card with the newest push; the
+# spoken answer still comes from the voice assistant (built-in HassGetWeather, or the AI agent).
+#
+# What this package adds
+#   rest_command.orvo_weather       the push
+#   automation: keep Orvo's weather fresh
+#   script.orvo_weather_forecast    "Weather forecast": expose it to Assist so an AI agent can answer
+#                                   "will it rain tomorrow?" (HassGetWeather only knows right now)
+
+rest_command:
+  orvo_weather:
+    url: "http://ORVO_IP/weather"
+    method: post
+    content_type: "application/json"
+    payload: "{{ payload }}"
+    timeout: 10
+
+automation:
+  - id: orvo_weather_push
+    alias: "Orvo: keep the weather fresh"
+    mode: queued
+    max: 2
+    triggers:
+      - trigger: time_pattern
+        minutes: "/10"
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: WEATHER_ENTITY
+      - trigger: state                         # Orvo came back (needs orvo_screen.yaml; harmless without)
+        entity_id: sensor.orvo_screen
+        from: unavailable
+    actions:
+      - action: weather.get_forecasts
+        target:
+          entity_id: WEATHER_ENTITY
+        data:
+          type: hourly
+        response_variable: hourly
+        continue_on_error: true
+      - action: weather.get_forecasts
+        target:
+          entity_id: WEATHER_ENTITY
+        data:
+          type: daily
+        response_variable: daily
+        continue_on_error: true
+      - variables:
+          w: WEATHER_ENTITY
+          payload: >-
+            {% set h = hourly[w].forecast if hourly is defined and hourly and w in hourly else [] %}
+            {% set d = daily[w].forecast if daily is defined and daily and w in daily else [] %}
+            {{ {'cond': states(w), 'temp': state_attr(w, 'temperature'),
+                'unit': state_attr(w, 'temperature_unit'), 'humidity': state_attr(w, 'humidity'),
+                'wind': state_attr(w, 'wind_speed'), 'wind_unit': state_attr(w, 'wind_speed_unit'),
+                'night': is_state('sun.sun', 'below_horizon'),
+                'hourly': h[:8], 'daily': d[:6]} | to_json }}
+      - condition: template
+        value_template: "{{ state_attr(w, 'temperature') is number }}"
+      - action: rest_command.orvo_weather
+        data:
+          payload: "{{ payload }}"
+        continue_on_error: true
+
+script:
+  orvo_weather_forecast:
+    alias: "Weather forecast"
+    description: >-
+      Gets the weather forecast for the next days (high, low, condition, chance of rain) and the next
+      hours. Use it for questions about the weather tomorrow, tonight, this weekend or this week,
+      like "will it rain tomorrow?" or "how cold will it be tonight?".
+    mode: parallel
+    sequence:
+      - action: weather.get_forecasts
+        target:
+          entity_id: WEATHER_ENTITY
+        data:
+          type: daily
+        response_variable: daily
+        continue_on_error: true
+      - action: weather.get_forecasts
+        target:
+          entity_id: WEATHER_ENTITY
+        data:
+          type: hourly
+        response_variable: hourly
+        continue_on_error: true
+      - variables:
+          result:
+            unit: "{{ state_attr('WEATHER_ENTITY', 'temperature_unit') }}"
+            daily: "{{ (daily['WEATHER_ENTITY'].forecast if daily is defined and daily and 'WEATHER_ENTITY' in daily else [])[:7] }}"
+            hourly: "{{ (hourly['WEATHER_ENTITY'].forecast if hourly is defined and hourly and 'WEATHER_ENTITY' in hourly else [])[:12] }}"
+      - stop: "Forecast ready"
+        response_variable: result

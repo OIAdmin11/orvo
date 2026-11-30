@@ -198,6 +198,7 @@ int cmd_test(void)
     test_ramble();
     test_quiet();
     test_stories();
+    test_weather();
     fprintf(stderr, "%d passed, %d failed\n", passes, fails);
     return fails ? 1 : 0;
 }

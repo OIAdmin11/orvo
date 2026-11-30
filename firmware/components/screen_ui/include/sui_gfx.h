@@ -89,6 +89,7 @@ int sui_text_r(sui_gfx_t *g, const sui_font_t *f, int rx, int y, const char *s, 
 
 // whole-frame operations (SUI_W*SUI_H buffers)
 void sui_frame_copy(uint16_t *dst, const uint16_t *src);
+void sui_frame_copy_rect(uint16_t *dst, const uint16_t *src, int x, int y, int w, int h);   // clipped
 void sui_frame_blend(uint16_t *dst, const uint16_t *a, const uint16_t *b, int t255);   // dst = a*(1-t)+b*t
 // push transition: `in` slides in from the side `dir` (+1 = from the right), `out` parallaxes and dims.
 void sui_frame_slide(uint16_t *dst, const uint16_t *out, const uint16_t *in, float e, int dir);

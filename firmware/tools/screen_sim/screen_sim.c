@@ -233,6 +233,7 @@ int main(int argc, char **argv)
     if (argc >= 3 && !strcmp(argv[1], "stills")) return cmd_stills(argv[2]);
     if (argc >= 2 && !strcmp(argv[1], "story")) return cmd_story();
     if (argc >= 2 && !strcmp(argv[1], "music-story")) return cmd_music_story();
-    fprintf(stderr, "usage: screen_sim stills <dir> | story | music-story | test\n");
+    if (argc >= 3 && !strcmp(argv[1], "weather")) return cmd_weather_stills(argv[2], argc >= 4 ? atoi(argv[3]) : 0);
+    fprintf(stderr, "usage: screen_sim stills <dir> | weather <dir> [frames] | story | music-story | test\n");
     return 2;
 }

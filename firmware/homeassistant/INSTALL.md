@@ -52,6 +52,22 @@ on your router, or every `ORVO_IP` above goes stale.
 
 If you already have an `intent_script:` section in configuration.yaml, that's fine: packages merge it.
 
+### Weather card (optional, firmware v1.5.12+)
+
+```bash
+podman exec "$HA" grep -oE '"entity_id": ?"weather\.[^"]+"' /config/.storage/core.entity_registry | sort -u   # your weather entities
+WEATHER=weather.forecast_home                              # <- pick one from the list above
+cp orvo-voice/homeassistant/packages/orvo_weather.yaml "$HA_CFG/packages/"
+sed -i "s/ORVO_IP/$ORVO_IP/g; s/WEATHER_ENTITY/$WEATHER/g" "$HA_CFG/packages/orvo_weather.yaml"
+podman exec "$HA" python -m homeassistant --script check_config -c /config
+podman restart "$HA"
+```
+
+Then in the app: Settings → Voice assistants → Expose → add your **weather entity** (so "what's the
+weather?" works with both the local and the AI agent) and the **Weather forecast** script (so an AI
+agent can answer "will it rain tomorrow?"). Within 10 minutes `curl -s "http://$ORVO_IP/weather"`
+shows `"valid":true`; run the *Orvo: keep the weather fresh* automation to push right away.
+
 ## 4. Finish in the app
 
 1. **Expose the scripts** (so you can ask in your own words): Settings → Voice assistants → Expose →

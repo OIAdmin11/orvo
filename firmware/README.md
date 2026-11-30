@@ -70,6 +70,7 @@ Screens (rendered on a PC from the real UI code by `tools/screen_sim`): `docs/sc
 | Error / not understood / "Sorry, I couldn't …" | **confused** (new) 3.5 s | lopsided eyes, head shake, squiggle mouth, "?" |
 | Good night / bedtime / lights out / turn off all the lights | **sleepy** | stays asleep until the next "Hey Orvo" (or `q` / BOOT) |
 | Coffee / energy / "are you ready" / Ready Bull | **drinking** 6–7 s, then happy | |
+| Weather question | normal reply faces under the **weather card** (full screen, animated) | `orvo_weather.yaml` push |
 | Timers | **thinking** 1.4 s → **happy**; when it rings: chime loop + **Time's up!** card, **listening** "alert" → happy | countdown pill on every screen but Settings |
 | Lock / arm / security | fierce 2.5 s → happy | |
 | Thanks / good job | happy 4 s | |
@@ -148,21 +149,21 @@ Prebuilt firmware (`prebuilt-rev3/` or `prebuilt-rev1/`, see `SHA256SUMS` in eac
 cd prebuilt-rev3     # or prebuilt-rev1 (and use the -rev1 file names)
 esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 --before default_reset --after hard_reset \
   write_flash --flash_mode dio --flash_size 32MB --flash_freq 80m \
-  0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
+  0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.12-rev3.bin
 ```
 
 App-only update (keeps Wi-Fi, settings and pairing, which live in NVS; fine as long as the
 partition table did not change between versions):
 
 ```bash
-esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
+esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.12-rev3.bin
 ```
 
 Flashing with Podman instead of a local esptool:
 
 ```bash
 podman run --rm -it --device /dev/ttyACM0 --group-add keep-groups -v "$PWD":/fw:Z -w /fw \
-  docker.io/espressif/idf:v5.5.4 esptool.py --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
+  docker.io/espressif/idf:v5.5.4 esptool.py --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.12-rev3.bin
 ```
 
 If it can't connect: hold **BOOT**, tap **RST**, release **BOOT**, and run the command again.
@@ -279,6 +280,12 @@ actions:
    chimes and shows **Time's up!** ([8b](docs/screens/8b-timer-done.png)) until you tap **Dismiss**,
    say "Hey Orvo", or say "Hey Orvo, dismiss the timer" (5 minutes at most). Optional:
    `homeassistant/packages/orvo_timer.yaml` answers the dismiss phrases with "Okay.".
+9. **Weather card**: "Hey Orvo, what's the weather?" / "will it rain tomorrow?" shows an animated
+   weather scene with the temperature, high / low and a forecast strip while Orvo answers, then
+   12 s more; tap to close ([14](docs/screens/14-weather-sunny.png),
+   [storm](docs/screens/14-weather-thunderstorm.png), [days](docs/screens/14-weather-week.png)).
+   Needs `homeassistant/packages/orvo_weather.yaml`, which pushes the weather to Orvo
+   (`POST /weather`, every 10 min); see `homeassistant/INSTALL.md`.
 
 Test it: "Hey Orvo" → listening face + blip → "turn on the kitchen lights" → thinking → reply → happy.
 
@@ -529,6 +536,8 @@ are in [homeassistant/INSTALL.md](homeassistant/INSTALL.md).
 | `GET/POST /screen/config` | settings JSON (partial updates OK); rules: `{on, days(bitmask Sun=1), start "HH:MM", end, mode}` |
 | `POST /calendar` | `{now, calendars:[{id,name,color?}], events:[{cal,summary,start,end,location}]}` (ISO 8601 or dates) |
 | `GET /calendar` | what Orvo has |
+| `POST /weather` | `{cond, temp, unit, night?, humidity?, wind?, wind_unit?, hourly:[...], daily:[...]}` (weather.get_forecasts items) |
+| `GET /weather` | `{valid, condition, temp, unit, age_s, hours, days, showing}` |
 | `GET /photos`, `POST /photos?name=` (raw JPEG ≤ 6 MB), `POST /photos/delete?name=` (`*` = all), `GET /photo?name=`, `POST /photos/show?name=` | photo library |
 
 Console: `:screen`, `:screen config`, `:screen calendar pin`, `:screen next`, `:screen clear`.

@@ -263,6 +263,8 @@ esp_err_t portal_start(void)
         {.uri = "/music/art", .method = HTTP_GET, .handler = portal_h_music_art},
         {.uri = "/calendar", .method = HTTP_GET, .handler = h_calendar_get},
         {.uri = "/calendar", .method = HTTP_POST, .handler = portal_h_calendar_post},
+        {.uri = "/weather", .method = HTTP_GET, .handler = portal_h_weather},
+        {.uri = "/weather", .method = HTTP_POST, .handler = portal_h_weather},
         {.uri = "/photos", .method = HTTP_GET, .handler = portal_h_photos_list},
         {.uri = "/photos", .method = HTTP_POST, .handler = portal_h_photos_upload},
         {.uri = "/photos/delete", .method = HTTP_POST, .handler = portal_h_photos_delete},

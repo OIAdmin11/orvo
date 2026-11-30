@@ -155,6 +155,15 @@ void sui_glass(sui_gfx_t *g, float x, float y, float w, float h, float r, const 
 /* ---------------------------------------------------------------- frames */
 void sui_frame_copy(uint16_t *dst, const uint16_t *src) { if (dst != src) memcpy(dst, src, SUI_W * SUI_H * 2); }
 
+void sui_frame_copy_rect(uint16_t *dst, const uint16_t *src, int x, int y, int w, int h)
+{
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    if (x + w > SUI_W) w = SUI_W - x;
+    if (y + h > SUI_H) h = SUI_H - y;
+    for (int r = 0; r < h; r++) memcpy(dst + (size_t)(y + r) * SUI_W + x, src + (size_t)(y + r) * SUI_W + x, (size_t)w * 2);
+}
+
 void sui_frame_blend(uint16_t *dst, const uint16_t *a, const uint16_t *b, int t255)
 {
     int t = t255 + (t255 >> 7);

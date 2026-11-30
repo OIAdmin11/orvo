@@ -31,6 +31,9 @@ char *screen_app_config_json(void);             // malloc'd
 esp_err_t screen_app_config_set(const char *json, char *err, size_t err_n);   // partial updates OK
 esp_err_t screen_app_calendar_push(const char *json, char *msg, size_t msg_n);
 char *screen_app_calendar_json(void);           // calendars + events as Orvo has them
+// the weather card: the smart-home package pushes {"cond","temp","unit",...,"hourly":[...],"daily":[...]}
+esp_err_t screen_app_weather_push(const char *json, char *msg, size_t msg_n);
+char *screen_app_weather_json(void);
 void screen_app_photos_changed(void);           // after an upload / delete
 esp_err_t screen_app_show_photo(const char *name);
 // Quiet mode (no voice / chimes / music / stories; the wake word still listens), any task

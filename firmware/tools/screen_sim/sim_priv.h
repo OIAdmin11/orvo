@@ -5,6 +5,7 @@
 //   sim_test_settings.c logic checks for Settings: Wi-Fi page, setup wizard, every section, quick menu.
 //   sim_test_ramble.c  logic checks for the spontaneous stories: timer, quiet hours, Settings rows.
 //   sim_test_stories.c the built-in story library (JSON-safe, length, wording) and the no-repeat shuffle bag.
+//   sim_test_weather.c the weather card: parser, question matcher, timing, stills per condition.
 #pragma once
 // screen_sim -- renders Orvo's screen modes on a PC with the exact firmware code
 // (components/screen_ui + components/face_core). Writes PPM stills and raw video frames.
@@ -54,3 +55,5 @@ int cmd_story(void);
 int cmd_music_story(void);
 void test_settings(void);
 int cmd_test(void);
+void test_weather(void);
+int cmd_weather_stills(const char *dir, int frames);
