@@ -52,6 +52,18 @@ bool orvo_sat_streaming(void);
 // IPv4 (host order) Home Assistant's satellite connection comes from (last known), 0 = never connected.
 uint32_t orvo_sat_ha_ip(void);   // HA started the satellite and mic audio is flowing
 int orvo_sat_active_timers(void);
+// Voice timers for the screen (any task): the soonest running timer, and whether one is ringing.
+typedef struct {
+    int count;          // timers running or paused
+    int left_s;         // soonest one: seconds left, rounded up (-1 = none)
+    bool paused;        // ... and it is paused
+    char name[48];      // ... its name ("" = unnamed)
+    bool ringing;       // a timer finished and its chime is looping
+    char ring_name[48]; // name of the ringing timer ("" = unnamed)
+} orvo_timer_view_t;
+void orvo_sat_timer_view(orvo_timer_view_t *v);
+// Stop the ringing chime (the screen's Dismiss button; the wake word and "stop the timer" do it too).
+void orvo_sat_timer_dismiss(const char *why);
 // Settings > Voice (any task). Mic off: only silence is streamed and the face sees no level.
 void orvo_sat_set_mic(bool on);
 // Wake word off: Orvo streams silence until orvo_sat_talk() (a tap on the face) opens a

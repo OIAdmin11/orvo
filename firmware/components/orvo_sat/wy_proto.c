@@ -222,3 +222,9 @@ double wy_get_num(const wy_event_t *ev, const char *key, double dflt)
     const cJSON *j = ev->data ? cJSON_GetObjectItemCaseSensitive(ev->data, key) : NULL;
     return cJSON_IsNumber(j) ? j->valuedouble : dflt;
 }
+
+bool wy_get_bool(const wy_event_t *ev, const char *key, bool dflt)
+{
+    const cJSON *j = ev->data ? cJSON_GetObjectItemCaseSensitive(ev->data, key) : NULL;
+    return cJSON_IsBool(j) ? cJSON_IsTrue(j) : dflt;
+}

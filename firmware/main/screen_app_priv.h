@@ -141,6 +141,8 @@ static inline bool clock_valid(void) { return time(NULL) > 1767225600; }
 void scr_music_update(void);
 // scr_ramble.c: spontaneous stories
 void scr_quiet_tapped(void);
+const sui_timer_t *scr_timer_update(float dt);   // scr_timer.c
+bool scr_timer_gesture(const sui_gesture_t *g);
 void scr_ramble_tick(float dt, bool conv, bool hold);
 void scr_ramble_send(int arg);
 void scr_ramble_status(cJSON *j);

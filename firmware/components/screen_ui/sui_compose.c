@@ -215,6 +215,8 @@ const uint16_t *sui_compose(sui_mgr_t *m, sui_ctx_t *c, float dt, bool face_chan
     c->last_overlay = overlay;
     // microphone muted / privacy / quiet mode: a pill on every screen (Settings shows it in its own way;
     // the face shows quiet mode on its own speaker button, so a quiet-only face needs no pill or frame copy)
+    uint32_t tk = sui_timer_key(c->timer, m->shown);
+    if (tk != c->timer_key) dirty = true;           // the countdown ticked / the card came or went
     bool micp = m->cfg.mic_off || m->cfg.privacy, qp = m->cfg.quiet && m->shown != SUI_MODE_FACE;
     bool mic = (micp || qp) && m->shown != SUI_MODE_SETTINGS && !m->in_tr;
     if (mic) {
@@ -230,6 +232,16 @@ const uint16_t *sui_compose(sui_mgr_t *m, sui_ctx_t *c, float dt, bool face_chan
         dirty = true;
     }
     c->last_mic = mic;
+    if (tk) {                                       // timers: on top of everything
+        if (dirty) {
+            if (base != c->out) sui_frame_copy(c->out, base);
+            sui_gfx_t g;
+            sui_gfx_init(&g, c->out, c->tmp);
+            sui_timer_draw(&g, c->timer, m->shown);
+        }
+        base = c->out;
+    }
+    c->timer_key = tk;
     *changed = dirty;
     return base;
 }

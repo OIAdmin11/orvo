@@ -1,3 +1,18 @@
+## v1.5.11 (Nov 30 2026)
+- Timers on screen: the soonest timer counts down in a pill at the top left (name, paused, "+N" more
+  timers; on the calendar over its "Updated" line, on Now Playing under the card; hidden in Settings).
+  components/screen_ui/sui_timer.c, main/scr_timer.c, sim stills 8 / 8b / 8c.
+- When one finishes: a soft two-note chime (E6 -> C6, rendered once into PSRAM) every 2 s at the set
+  volume, and a "Time's up!" card with a big Dismiss button over any screen; up to 5 minutes. Quiet mode
+  keeps it silent. Not mixed into a spoken reply.
+- Dismiss: the button, the wake word (the mic is no longer muted while ringing), or a dismissal phrase
+  ("dismiss the timer", "stop", "turn off the alarm", "okay thanks"...) while ringing or within 20 s
+  after. HA has forgotten the finished timer, so with no other timer left its "couldn't find that
+  timer" reply is dropped (a short confirm tone plays instead). components/orvo_sat/sat_timer.c.
+- timer-updated keeps the name and honours is_active (pause / resume / add time). Optional HA package
+  homeassistant/packages/orvo_timer.yaml answers the dismiss phrases with "Okay.".
+- Settings > About source link: https://github.com/OIAdmin11/orvo.
+
 ## v1.5.10 (Nov 22 2026)
 - Time to speak defaults to **Off**, which bypasses the listen gate (v1.5.8 timing). Short / Normal /
   Patient remain available. A saved v1.5.9 value is moved to Off once so this board picks it up.

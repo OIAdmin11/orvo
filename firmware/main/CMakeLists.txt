@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "main.c" "console.c" "diag.c" "display_p4.c" "input.c" "audio_p4.c" "audio_dsp.c" "net.c" "net_wifi.c" "net_link.c" "net_eth.c" "portal.c" "portal_screen.c" "screen_app.c" "scr_cfg.c" "scr_work.c" "scr_api.c" "scr_input.c" "scr_ramble.c" "scr_quiet.c" "photos.c" "music_app.c"
+    SRCS "main.c" "console.c" "diag.c" "display_p4.c" "input.c" "audio_p4.c" "audio_dsp.c" "net.c" "net_wifi.c" "net_link.c" "net_eth.c" "portal.c" "portal_screen.c" "screen_app.c" "scr_cfg.c" "scr_work.c" "scr_api.c" "scr_input.c" "scr_ramble.c" "scr_quiet.c" "scr_timer.c" "photos.c" "music_app.c"
     INCLUDE_DIRS "."
     REQUIRES face_core orvo_sat esp_driver_gpio esp_driver_uart esp_driver_ppa esp_driver_i2s esp_lcd
              esp_timer esp_mm vfs nvs_flash esp_netif esp_event esp_eth esp_wifi pthread esp_http_server esp_app_format json

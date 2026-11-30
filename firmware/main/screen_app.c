@@ -233,6 +233,7 @@ static void do_cmd(const cmd_t *c)
         break;
     case CMD_PIN: sui_mgr_set_pin(m, c->arg != 0); break;
     case CMD_GESTURE: {
+        if (scr_timer_gesture(&c->g)) break;          // a ringing timer's card takes every touch
         sui_action_t a = sui_mgr_gesture(m, &c->g);
         switch (a) {
         case SUI_ACT_NEXT_PHOTO: sui_show_skip(s_show, 1); break;
@@ -361,6 +362,7 @@ const uint16_t *screen_app_frame(const uint16_t *face_fb, float dt, bool face_ch
     s_ctx.cal_version = s_cal_version;
     xSemaphoreTake(s_cal_mu, portMAX_DELAY);
     s_ctx.face = face_fb;
+    s_ctx.timer = scr_timer_update(dt);
     const uint16_t *out = sui_compose(m, &s_ctx, dt, face_changed, changed);
     xSemaphoreGive(s_cal_mu);
     publish();

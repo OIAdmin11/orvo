@@ -49,6 +49,16 @@ swipe left) to move on and **Back** (or swipe right) to go back.
   "Orvo, be quiet".
 * Settings closes by itself after a while, or tap the **X** at the top right.
 
+## Timers
+
+Say "Hey Orvo, set a timer for 10 minutes" (or "a pasta timer for 8 minutes"). The countdown shows
+at the top left ([8](screens/8-timer-countdown.png)); with more than one, the soonest is shown with
+"+1". "How much time is left", "pause the timer", "add 2 minutes" and "cancel the timer" work too.
+
+When it is done, Orvo chimes and shows **Time's up!** ([8b](screens/8b-timer-done.png)). To stop it,
+tap **Dismiss**, say "Hey Orvo", or say "Hey Orvo, dismiss the timer". It stops by itself after
+5 minutes. In quiet mode the card still shows but there is no chime.
+
 ## Settings
 
 Open Settings by swiping to it, or from the quick menu's gear. The icons along the top are the

@@ -49,6 +49,7 @@ int wy_write_event_raw(int fd, const char *type, const char *data_json, const vo
 // Helpers for reading fields from ev->data.
 const char *wy_get_str(const wy_event_t *ev, const char *key, const char *dflt);
 double wy_get_num(const wy_event_t *ev, const char *key, double dflt);
+bool wy_get_bool(const wy_event_t *ev, const char *key, bool dflt);
 
 #ifdef __cplusplus
 }

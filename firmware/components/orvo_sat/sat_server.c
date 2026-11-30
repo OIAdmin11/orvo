@@ -120,13 +120,7 @@ static void housekeeping(int64_t n)
         g_sat.rerun_at_ms = 0;
         if (g_sat.sat_running) sat_send_run_pipeline();
     }
-    if (g_sat.alarm_until_ms) {
-        if (n >= g_sat.alarm_until_ms) g_sat.alarm_until_ms = 0;
-        else if (n >= g_sat.alarm_next_ms) {
-            sat_push_tone(988.f, 1319.f, 260, 9000.f);
-            g_sat.alarm_next_ms = n + 700;
-        }
-    }
+    sat_timer_tick(n);
     if (s_side.fd >= 0 && n - s_side.last_ms > SIDE_IDLE_MS) side_close();
 }
 

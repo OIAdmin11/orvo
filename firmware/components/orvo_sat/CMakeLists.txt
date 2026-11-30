@@ -1,6 +1,6 @@
 # Wyoming satellite (portable: also compiled on Linux by tools/sim).
 idf_component_register(
-    SRCS "wy_proto.c" "orvo_sat.c" "sat_send.c" "sat_audio.c" "sat_vad.c" "sat_events.c" "sat_server.c"
+    SRCS "wy_proto.c" "orvo_sat.c" "sat_send.c" "sat_audio.c" "sat_vad.c" "sat_events.c" "sat_timer.c" "sat_server.c"
     INCLUDE_DIRS "include"
     REQUIRES face_core json pthread lwip
 )

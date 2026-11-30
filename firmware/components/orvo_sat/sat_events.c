@@ -1,25 +1,5 @@
-// sat_events.c -- incoming Wyoming events from Home Assistant, and voice timers.
+// sat_events.c -- incoming Wyoming events from Home Assistant (timer-* events: sat_timer.c).
 #include "sat_priv.h"
-
-/* ------------------------------------------------------------------ timers */
-static void timer_set(const char *id, const char *name, double secs)
-{
-    int slot = -1;
-    for (int i = 0; i < MAX_TIMERS; i++) {
-        if (g_sat.timers[i].id[0] && !strcmp(g_sat.timers[i].id, id)) { slot = i; break; }
-        if (slot < 0 && !g_sat.timers[i].id[0]) slot = i;
-    }
-    if (slot < 0) return;
-    snprintf(g_sat.timers[slot].id, sizeof(g_sat.timers[slot].id), "%s", id);
-    snprintf(g_sat.timers[slot].name, sizeof(g_sat.timers[slot].name), "%s", name ? name : "");
-    g_sat.timers[slot].end_ms = sat_now_ms() + (int64_t)(secs * 1000.0);
-}
-
-static void timer_del(const char *id)
-{
-    for (int i = 0; i < MAX_TIMERS; i++)
-        if (g_sat.timers[i].id[0] && !strcmp(g_sat.timers[i].id, id)) g_sat.timers[i].id[0] = 0;
-}
 
 /* ------------------------------------------------------------------ incoming events */
 void sat_handle_event(const wy_event_t *ev)
@@ -31,9 +11,10 @@ void sat_handle_event(const wy_event_t *ev)
         pthread_mutex_unlock(&g_sat.rmu);
         if (!active) sat_remote_audio_start((int)wy_get_num(ev, "rate", 22050), (int)wy_get_num(ev, "width", 2),
                                         (int)wy_get_num(ev, "channels", 1));
-        if (ev->payload) sat_push_remote_audio(ev->payload, ev->payload_len);
+        if (ev->payload && !g_sat.drop_reply) sat_push_remote_audio(ev->payload, ev->payload_len);
         return;
     }
+    if (sat_timer_event(ev)) { sat_log("<- %s", ev->type); return; }
     if (strcmp(t, "ping") && strcmp(t, "pong") && strcmp(t, "audio-start")) sat_log("<- %s", t);
     if (!strcmp(t, "describe")) {
         sat_send_event("info", sat_info_json(), NULL, 0);
@@ -54,6 +35,7 @@ void sat_handle_event(const wy_event_t *ev)
         sat_vad_on_idle();
     } else if (!strcmp(t, "detection")) {
         sat_log("   wake word: %s", wy_get_str(ev, "name", "?"));
+        sat_timer_on_wake();                        // ringing: the wake word alone dismisses it
         sat_post(FV_EV_WAKE, wy_get_str(ev, "name", NULL));
         if (g_sat.cfg.wake_sound) {
             // With the gate off, a 300 ms mute is a perceptible delay. With it on, silence is
@@ -70,12 +52,13 @@ void sat_handle_event(const wy_event_t *ev)
         sat_post(FV_EV_VOICE_STOP, NULL);
     } else if (!strcmp(t, "transcript")) {
         sat_log("   you said: \"%s\"", wy_get_str(ev, "text", ""));
+        sat_timer_on_transcript(wy_get_str(ev, "text", ""));
         sat_post(FV_EV_TRANSCRIPT, wy_get_str(ev, "text", ""));
         sat_vad_on_idle();
         g_sat.talk_until_ms = 0;                    // tap-to-talk: heard it, stop listening
     } else if (!strcmp(t, "synthesize")) {
-        sat_log("   reply: \"%s\"", wy_get_str(ev, "text", ""));
-        sat_post(FV_EV_RESPONSE, wy_get_str(ev, "text", ""));
+        sat_log("   reply: \"%s\"%s", wy_get_str(ev, "text", ""), g_sat.drop_reply ? " (not played: alarm dismissed)" : "");
+        if (!g_sat.drop_reply) sat_post(FV_EV_RESPONSE, wy_get_str(ev, "text", ""));
     } else if (!strcmp(t, "audio-start")) {
         sat_remote_audio_start((int)wy_get_num(ev, "rate", 22050), (int)wy_get_num(ev, "width", 2),
                            (int)wy_get_num(ev, "channels", 1));
@@ -88,26 +71,11 @@ void sat_handle_event(const wy_event_t *ev)
         char msg[200];
         snprintf(msg, sizeof(msg), "%s: %s", wy_get_str(ev, "code", "error"), wy_get_str(ev, "text", ""));
         sat_log("   pipeline error %s", msg);
+        g_sat.drop_reply = false;
         sat_vad_on_idle();
         sat_post(FV_EV_ERROR, msg);
         // HA does not auto-restart a pipeline that failed: ask again shortly.
         if (g_sat.sat_running) g_sat.rerun_at_ms = sat_now_ms() + RERUN_DELAY_MS;
-    } else if (!strcmp(t, "timer-started") || !strcmp(t, "timer-updated")) {
-        double secs = wy_get_num(ev, "total_seconds", 0);
-        timer_set(wy_get_str(ev, "id", "?"), wy_get_str(ev, "name", ""), secs);
-        if (!strcmp(t, "timer-started")) {
-            char m[64];
-            snprintf(m, sizeof(m), "%.0f s", secs);
-            sat_post(FV_EV_TIMER_STARTED, m);
-        }
-    } else if (!strcmp(t, "timer-cancelled")) {
-        timer_del(wy_get_str(ev, "id", "?"));
-        sat_post(FV_EV_TIMER_CANCELLED, NULL);
-    } else if (!strcmp(t, "timer-finished")) {
-        timer_del(wy_get_str(ev, "id", "?"));
-        g_sat.alarm_until_ms = sat_now_ms() + 6000;
-        g_sat.alarm_next_ms = 0;
-        sat_post(FV_EV_TIMER_FINISHED, NULL);
     }
 }
 

@@ -8,12 +8,23 @@ int cmd_stills(const char *dir)
     // 1. face
     run(2.0f, false);
     snprintf(p, sizeof(p), "%s/1-face.ppm", dir); write_ppm(p, step(1 / 30.f, false, false));
+    // 8. voice timers: the countdown pill, then the "Time's up!" card
+    static sui_timer_t tm = {.count = 2, .left_s = 272, .name = "pasta"};
+    C.timer = &tm;
+    snprintf(p, sizeof(p), "%s/8-timer-countdown.ppm", dir); write_ppm(p, step(1 / 30.f, false, false));
+    tm.count = 0; tm.ringing = true; snprintf(tm.ring_name, sizeof(tm.ring_name), "eggs");
+    snprintf(p, sizeof(p), "%s/8b-timer-done.ppm", dir); write_ppm(p, step(1 / 30.f, false, false));
+    C.timer = NULL;
     // 2. calendar (requested by voice/touch), settled
     sui_mgr_request(&M, SUI_MODE_CALENDAR, SUI_SRC_TOUCH, false, 0);
     for (int i = 0; i < 9; i++) step(1 / 30.f, false, false);
     snprintf(p, sizeof(p), "%s/5-transition-face-to-calendar.ppm", dir); write_ppm(p, step(1 / 30.f, false, false));
     run(3.0f, false);
     snprintf(p, sizeof(p), "%s/2-calendar.ppm", dir); write_ppm(p, step(1 / 30.f, false, false));
+    static sui_timer_t tm2 = {.count = 1, .left_s = 3725, .name = "roast"};
+    C.timer = &tm2;
+    snprintf(p, sizeof(p), "%s/8c-timer-on-calendar.ppm", dir); write_ppm(p, step(1 / 30.f, false, false));
+    C.timer = NULL;
     // calendar pinned + toast
     sui_mgr_set_pin(&M, true);
     M.toast_t = 0.5f; M.toast_mode = SUI_MODE_CALENDAR;

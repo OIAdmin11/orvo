@@ -10,7 +10,7 @@ void sat_ring_clear_locked(void)
 }
 
 // push samples; if block, wait for space (aborts if the client changes). Returns pushed count.
-static int ring_push(const int16_t *s, int n, bool block)
+int sat_ring_push(const int16_t *s, int n, bool block)
 {
     uint32_t gen = g_sat.generation;
     int done = 0;
@@ -49,7 +49,7 @@ void sat_push_tone(float f1, float f2, int ms, float amp)
         float env = fminf(1.f, fminf(i / 80.f, (n - i) / 160.f));
         b[i] = (int16_t)(amp * env * sinf(6.2831853f * f * t));
     }
-    ring_push(b, n, false);
+    sat_ring_push(b, n, false);
     free(b);
 }
 
@@ -127,7 +127,7 @@ static void convert_block(const uint8_t *p, int frames, int w, int ch)
             g_sat.rs_hist[2] = mono[i];
         }
     }
-    ring_push(out, no, true);
+    sat_ring_push(out, no, true);
 }
 
 // HA audio (any rate/width/channels) -> 24 kHz mono int16 -> ring. No allocation per chunk (fw
@@ -212,7 +212,7 @@ void *sat_mic_thread(void *arg)
         pthread_mutex_lock(&g_sat.rmu);
         bool speaking = g_sat.remote_active;
         pthread_mutex_unlock(&g_sat.rmu);
-        bool muted = g_sat.cfg.mute_mic_while_speaking && (speaking || sat_now_ms() < g_sat.mute_until_ms || g_sat.alarm_until_ms);
+        bool muted = g_sat.cfg.mute_mic_while_speaking && (speaking || sat_now_ms() < g_sat.mute_until_ms);   // not while ringing: the wake word dismisses
         if (muted) memset(buf, 0, (size_t)got * 2);   // keep the stream (and HA's ping timer) alive
         int end_listen = sat_vad_filter(buf, got);  // zeros the chunk until the user starts talking
         char d[96];                             // no cJSON / heap per chunk (15 chunks a second)
@@ -261,6 +261,7 @@ void *sat_spk_thread(void *arg)
         if (g_sat.remote_stop_pending) {           // ring drained after HA's audio-stop
             g_sat.remote_stop_pending = false;
             g_sat.remote_active = false;
+            g_sat.drop_reply = false;          // only that one reply was dropped
             pthread_mutex_unlock(&g_sat.rmu);
             if (open && g_sat.cfg.audio.spk_end) g_sat.cfg.audio.spk_end(g_sat.cfg.audio.ctx);
             open = false;

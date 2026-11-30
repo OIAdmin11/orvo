@@ -70,7 +70,7 @@ Screens (rendered on a PC from the real UI code by `tools/screen_sim`): `docs/sc
 | Error / not understood / "Sorry, I couldn't …" | **confused** (new) 3.5 s | lopsided eyes, head shake, squiggle mouth, "?" |
 | Good night / bedtime / lights out / turn off all the lights | **sleepy** | stays asleep until the next "Hey Orvo" (or `q` / BOOT) |
 | Coffee / energy / "are you ready" / Ready Bull | **drinking** 6–7 s, then happy | |
-| Timers | **thinking** 1.4 s → **happy**; when it rings: alarm beeps + **listening** "alert" → happy | |
+| Timers | **thinking** 1.4 s → **happy**; when it rings: chime loop + **Time's up!** card, **listening** "alert" → happy | countdown pill on every screen but Settings |
 | Lock / arm / security | fierce 2.5 s → happy | |
 | Thanks / good job | happy 4 s | |
 
@@ -148,21 +148,21 @@ Prebuilt firmware (`prebuilt-rev3/` or `prebuilt-rev1/`, see `SHA256SUMS` in eac
 cd prebuilt-rev3     # or prebuilt-rev1 (and use the -rev1 file names)
 esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 --before default_reset --after hard_reset \
   write_flash --flash_mode dio --flash_size 32MB --flash_freq 80m \
-  0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.10-rev3.bin
+  0x2000 bootloader-rev3.bin 0x8000 partition-table.bin 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
 ```
 
 App-only update (keeps Wi-Fi, settings and pairing, which live in NVS; fine as long as the
 partition table did not change between versions):
 
 ```bash
-esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.10-rev3.bin
+esptool --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
 ```
 
 Flashing with Podman instead of a local esptool:
 
 ```bash
 podman run --rm -it --device /dev/ttyACM0 --group-add keep-groups -v "$PWD":/fw:Z -w /fw \
-  docker.io/espressif/idf:v5.5.4 esptool.py --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.10-rev3.bin
+  docker.io/espressif/idf:v5.5.4 esptool.py --chip esp32p4 -p /dev/ttyACM0 -b 460800 write_flash 0x10000 orvo-p4wifi6-v1.5.11-rev3.bin
 ```
 
 If it can't connect: hold **BOOT**, tap **RST**, release **BOOT**, and run the command again.
@@ -274,8 +274,11 @@ actions:
   - set_conversation_response: "Always. Ready Bull gives me wiiings!"
 ```
 
-8. **Timers** work out of the box: "Hey Orvo, set a timer for five minutes". HA sends Orvo the
-   timer events; Orvo beeps and shows an alert face when it rings.
+8. **Timers** work out of the box: "Hey Orvo, set a timer for five minutes". The countdown shows
+   at the top left of every screen ([8](docs/screens/8-timer-countdown.png)). When it is done Orvo
+   chimes and shows **Time's up!** ([8b](docs/screens/8b-timer-done.png)) until you tap **Dismiss**,
+   say "Hey Orvo", or say "Hey Orvo, dismiss the timer" (5 minutes at most). Optional:
+   `homeassistant/packages/orvo_timer.yaml` answers the dismiss phrases with "Okay.".
 
 Test it: "Hey Orvo" → listening face + blip → "turn on the kitchen lights" → thinking → reply → happy.
 

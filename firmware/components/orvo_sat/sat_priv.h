@@ -3,7 +3,8 @@
 //   sat_send.c     outgoing events (info, run-pipeline)
 //   sat_audio.c    speaker ring, HA reply audio, tones, mic + speaker threads
 //   sat_vad.c      optional post-wake listen gate (Off = v1.5.8 timing, no extra wait)
-//   sat_events.c   incoming events, timers
+//   sat_events.c   incoming events
+//   sat_timer.c    voice timers: countdown model, alarm chime, dismissal (tap / wake word / voice)
 //   sat_server.c   TCP server: the satellite connection + short "describe" side connections
 #pragma once
 #include "orvo_sat.h"
@@ -33,7 +34,9 @@
 typedef struct {
     char id[48];
     char name[48];
-    int64_t end_ms;
+    int64_t end_ms;                 // running: when it ends (sat_now_ms clock)
+    int64_t left_ms;                // paused: what is left
+    bool paused;
 } sat_timer_t;
 
 typedef struct {
@@ -69,9 +72,16 @@ typedef struct {
     int16_t *rs_out;                // SAT_RS_OUT samples
     uint8_t rs_carry[32];           // a frame split across two chunks
     int rs_carry_n;
-    // timers / alarm
+    // timers / alarm (sat_timer.c); tmu guards timers[] and ring_name
+    pthread_mutex_t tmu;
     sat_timer_t timers[MAX_TIMERS];
-    int64_t alarm_until_ms, alarm_next_ms;
+    volatile int64_t alarm_until_ms;  // ringing until then (0 = not ringing)
+    int64_t alarm_next_ms;
+    char ring_name[48];
+    volatile int64_t dismissed_ms;    // last local dismissal (wake word / tap / voice)
+    volatile bool drop_reply;         // the current reply answers a dismissal: don't play or caption it
+    int16_t *chime;                   // alarm chime, rendered once (24 kHz mono)
+    int chime_n;
 } sat_state_t;
 
 extern sat_state_t g_sat;
@@ -88,6 +98,7 @@ cJSON *sat_info_json(void);
 void sat_send_run_pipeline(void);
 
 void sat_ring_clear_locked(void);
+int sat_ring_push(const int16_t *s, int n, bool block);
 void sat_push_tone(float f1, float f2, int ms, float amp);
 void sat_push_remote_audio(const uint8_t *p, uint32_t bytes);
 void sat_remote_audio_start(int rate, int width, int ch);
@@ -100,6 +111,12 @@ bool sat_vad_gated(void);              // false when Time to speak is Off
 void sat_vad_on_listen(void);
 void sat_vad_on_idle(void);
 int sat_vad_filter(int16_t *buf, int n);   // may zero buf; 1 = send audio-stop (timed out)
+
+void sat_timer_init(void);
+bool sat_timer_event(const wy_event_t *ev);    // true: it was a timer-* event
+void sat_timer_tick(int64_t now);              // alarm loop (server thread)
+void sat_timer_on_wake(void);                  // wake word while ringing = dismiss
+void sat_timer_on_transcript(const char *text);// may set drop_reply
 
 void sat_handle_event(const wy_event_t *ev);
 void *sat_server_thread(void *arg);

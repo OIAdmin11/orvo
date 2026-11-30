@@ -43,13 +43,6 @@ double sat_rms16(const int16_t *s, int n)
     return n ? sqrt(acc / n) : 0.0;
 }
 
-int orvo_sat_active_timers(void)
-{
-    int n = 0;
-    for (int i = 0; i < MAX_TIMERS; i++) n += g_sat.timers[i].id[0] != 0;
-    return n;
-}
-
 bool orvo_sat_connected(void) { return g_sat.client_fd >= 0; }
 
 uint32_t orvo_sat_ha_ip(void)
@@ -89,6 +82,7 @@ bool orvo_sat_talk(void)
     cJSON_AddStringToObject(d, "end_stage", "tts");
     cJSON_AddBoolToObject(d, "restart_on_end", 0);
     g_sat.talk_until_ms = sat_now_ms() + 15000;
+    g_sat.drop_reply = false;
     sat_log("-> run-pipeline (tap to talk: asr -> tts)");
     sat_send_event("run-pipeline", d, NULL, 0);
     sat_post(FV_EV_WAKE, "tap");
@@ -143,6 +137,7 @@ int orvo_sat_start(const orvo_sat_cfg_t *cfg)
     g_sat.rs_out = (int16_t *)(g_sat.rs_mono + SAT_RS_BLOCK);
     if (!g_sat.ring) { sat_log("no memory for %d s speaker buffer", g_sat.cfg.spk_buffer_seconds); return -1; }
     sat_vad_init();
+    sat_timer_init();
 
     g_sat.listen_fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (g_sat.listen_fd < 0) { sat_log("socket() failed: %d", errno); return -1; }

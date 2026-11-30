@@ -1,0 +1,27 @@
+# Orvo's timers (firmware v1.5.11+). Optional: timers work without this file.
+#
+# Home Assistant's built-in timer sentences already work with Orvo, with either agent:
+#   "set a timer for 10 minutes", "set a pasta timer for 8 minutes", "how much time is left",
+#   "pause / resume the timer", "add 2 minutes to the timer", "cancel the timer"
+# Orvo shows the countdown on his screen. When a timer is done he plays a chime until it is
+# dismissed: tap Dismiss on the screen, say "Hey Orvo", or say "Hey Orvo, dismiss the timer".
+#
+# Orvo stops the chime himself. HA has already forgotten a finished timer, so without this file
+# "dismiss the timer" gets "Sorry, I couldn't ..." while another timer is still running (Orvo
+# drops that reply when no timer is left). These phrases just answer "Okay." instead.
+# "stop the timer" and "cancel the timer" are left alone: they cancel a running timer.
+# No ORVO_IP to fill in. Sentence triggers win over both the local and the AI agent.
+
+automation:
+  - id: orvo_timer_dismiss
+    alias: "Orvo: dismiss the timer"
+    mode: single
+    triggers:
+      - trigger: conversation
+        command:
+          - "dismiss [the|my] (timer|alarm)"
+          - "(stop|silence|turn off|shut off) [the|my] alarm"
+          - "silence [the|my] timer"
+          - "turn off [the|my] timer"
+    actions:
+      - set_conversation_response: "Okay."

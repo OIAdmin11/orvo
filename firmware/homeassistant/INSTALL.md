@@ -40,14 +40,14 @@ mkdir -p "$HA_CFG/packages" "$HA_CFG/custom_sentences/en" "$HA_CFG/blueprints/au
 cp orvo-voice/homeassistant/packages/orvo_screen.yaml "$HA_CFG/packages/"
 cp orvo-voice/homeassistant/custom_sentences/en/orvo_screen.yaml "$HA_CFG/custom_sentences/en/"
 cp orvo-voice/homeassistant/blueprints/automation/orvo/orvo_screen_routine.yaml "$HA_CFG/blueprints/automation/orvo/"
-cp orvo-voice/homeassistant/packages/orvo_ramble.yaml orvo-voice/homeassistant/packages/orvo_quiet.yaml "$HA_CFG/packages/"
+cp orvo-voice/homeassistant/packages/orvo_ramble.yaml orvo-voice/homeassistant/packages/orvo_quiet.yaml orvo-voice/homeassistant/packages/orvo_timer.yaml "$HA_CFG/packages/"
 sed -i "s/ORVO_IP/$ORVO_IP/g" "$HA_CFG/packages/orvo_screen.yaml" "$HA_CFG/packages/orvo_ramble.yaml" "$HA_CFG/packages/orvo_quiet.yaml"
 podman exec "$HA" python -m homeassistant --script check_config -c /config
 podman restart "$HA"
 ```
 
 `orvo_ramble.yaml` = his goofy stories (built into Orvo; HA only says them, no AI or tokens; needs `orvo_screen.yaml`) and
-`orvo_quiet.yaml` = "be quiet" / "unmute". Orvo's address must not change: give him a **DHCP reservation**
+`orvo_quiet.yaml` = "be quiet" / "unmute", `orvo_timer.yaml` = "dismiss the timer" answers "Okay." (optional). Orvo's address must not change: give him a **DHCP reservation**
 on your router, or every `ORVO_IP` above goes stale.
 
 If you already have an `intent_script:` section in configuration.yaml, that's fine: packages merge it.

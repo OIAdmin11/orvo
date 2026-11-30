@@ -29,7 +29,7 @@ extern "C" {
 #include "sui_gfx.h"     // canvas, fonts, drawing primitives, icons
 #include "sui_media.h"   // calendar / now-playing / slideshow data models
 #include "sui_ramble.h"  // when Orvo tells a story on his own
-
+#include "sui_timer.h"   // voice timers: countdown pill, "Time's up!" card
 
 /* ================================================================== modes + config */
 typedef enum { SUI_MODE_FACE = 0, SUI_MODE_PHOTOS, SUI_MODE_CALENDAR, SUI_MODE_MUSIC, SUI_MODE_SETTINGS, SUI_MODE_COUNT } sui_mode_t;
@@ -338,7 +338,6 @@ void sui_view_paused_badge(sui_gfx_t *g, float a01);
 int sui_controls_hit(float x, float y);
 bool sui_cal_pin_hit(float x, float y);
 
-
 /* ================================================================== now playing */
 // background behind Now Playing: the cover blown up, frosted and washed light (or the default
 // seafoam backdrop without art). Render once per art change.
@@ -364,7 +363,6 @@ int sui_settings_live_rects(const sui_mgr_t *m, const sui_wifi_t *w, int r[4][4]
 // keyboard key centre for a character / special code (1 shift, 2 layer, 8 delete) on a layer (simulator)
 bool sui_settings_key_pos(int layer, int code, float *x, float *y);
 
-
 /* ================================================================== composition */
 typedef struct {
     const uint16_t *face;        // live face frame (face_core renders it every frame)
@@ -385,6 +383,7 @@ typedef struct {
     const sui_wifi_t *wifi;      // Settings > Wi-Fi model (NULL = Settings shows "not available")
     uint16_t *set_frame;         // scratch frames for Settings (SUI_W*SUI_H each; NULL = no Settings)
     uint16_t *set_static;
+    const sui_timer_t *timer;    // voice timers (NULL = none)
     // private
     uint32_t cal_key;
     float cal_enter, photos_enter, music_enter, music_t;
@@ -394,6 +393,7 @@ typedef struct {
     sui_mode_t last_shown;
     bool last_overlay;
     bool last_mic;              // the mic-off badge was drawn on the last frame
+    uint32_t timer_key;         // the timer layer drawn on the last frame (0 = none)
 } sui_ctx_t;
 
 // Compose this frame. Returns the buffer to put on the screen; *changed=false means it is
